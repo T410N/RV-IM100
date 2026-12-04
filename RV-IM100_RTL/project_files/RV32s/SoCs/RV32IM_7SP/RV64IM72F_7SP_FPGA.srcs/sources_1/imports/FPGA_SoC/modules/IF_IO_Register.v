@@ -33,14 +33,14 @@ wire is_m_extend = (ID_opcode == `OPCODE_RTYPE) && (ID_funct7 == 7'b000_0001);
 
 always @(posedge clk) begin
     if (clk_enable) begin
-        if (flush || (branch_estimation && !IF_IO_stall && !is_m_extend) || (jump && !IF_IO_stall)) begin   
+        if (flush || (branch_estimation && !IF_IO_stall) || (jump && !IF_IO_stall)) begin   
             flush_reg <= 1'b1;
             is_load_use_hazard <= 1'b0;
             IO_pc <= {XLEN{1'b0}};
             IO_pc_plus_4 <= {XLEN{1'b0}};
             IO_instruction <= 32'h0000_0013; // ADDI x0, x0, 0 = RISC-V NOP, HINT
         end
-        else if (flush_reg) begin
+        else if (flush_reg && !IF_IO_stall) begin
             flush_reg <= 1'b0;
             IO_pc <= {XLEN{1'b0}};
             IO_pc_plus_4 <= {XLEN{1'b0}};
@@ -58,7 +58,7 @@ always @(posedge clk) begin
             IO_instruction <= IF_instruction;
         end
 
-        if (load_use_hazard && flush_reg) begin
+        if (load_use_hazard && flush_reg && !IF_IO_stall) begin
             is_load_use_hazard <= 1'b1;
         end 
     end

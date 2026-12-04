@@ -619,6 +619,7 @@ module RV64IM72F6SP #(
         .clk(clk),
         .clk_enable(clk_enable),
         .pc_stall(pc_stall),
+        .read_stall(EX_MEM_stall),
         .pc(pc),
         .instruction(im_instruction),
         .rom_address(EX2_alu_result),

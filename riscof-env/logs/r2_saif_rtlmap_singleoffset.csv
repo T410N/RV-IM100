@@ -1,0 +1,28 @@
+key,clock_mhz,window_cycles,window_instret,rtl_functions,netlist_functions,verdict
+RV32IM_5SP_dhrystone,43.000000,48590-52890,39614-43046,strcpy 39%; main 16%; Proc_1 15%; strcmp 15%; Proc_8 6%,main 4; strcpy 3; Proc_1 2; Func_1 1; Func_2 1,MATCH
+RV32IM_6SP_coremark,50.000000,56500-61500,36413-39522,core_bench_list 100%,core_bench_list 11,DIVERGED (PC high bits set (functions after masking))
+RV32IM_6SP_dhrystone,51.515152,58212-63363,45632-49621,strcpy 39%; main 16%; Proc_1 15%; strcmp 14%; Proc_8 6%,main 6; Proc_1 3; Func_1 1; Proc_7 1,MATCH
+RV32IM_7SP_BRAM_Opt_coremark,92.857143,104928-114214,49351-54813,matrix_mul_matrix 98%; matrix_test 2%,matrix_mul_matrix 10; matrix_test 1,MATCH
+RV32IM_7SP_BRAM_Opt_dhrystone,90.909091,102727-111818,54392-59359,strcpy 38%; main 16%; Proc_1 16%; strcmp 14%; Proc_8 6%,Proc_1 3; strcmp 2; main 2; strcpy 2; printf 1; Proc_8 1,DIVERGED (netlist in printf)
+RV32IM_7SP_BRAM_coremark,72.000000,81360-88560,37491-40570,core_bench_list 100%,core_bench_list 11,MATCH
+RV32IM_7SP_BRAM_dhrystone,72.000000,81360-88560,43877-47926,strcpy 39%; Proc_1 16%; main 16%; strcmp 14%; Proc_8 6%,Proc_8 8; main 3,MATCH
+RV32IM_7SP_coremark,57.500000,64975-70725,31847-34440,core_bench_list 100%,,no netlist PC samples
+RV32IM_7SP_dhrystone,53.000000,59890-65190,35797-39072,strcpy 38%; Proc_1 16%; main 16%; strcmp 14%; Proc_8 6%,,no netlist PC samples
+RV32IM_8SP_coremark,125.000000,141250-153750,56937-63386,matrix_mul_matrix_bitextract 100%,core_list_init 11,DIVERGED (netlist in core_list_init)
+RV32IM_8SP_dhrystone,125.000000,141250-153750,64404-70279,strcpy 40%; main 16%; Proc_1 15%; strcmp 14%; Proc_8 6%,malloc 7; main 2; strcpy 2,DIVERGED (netlist in malloc)
+RV32IM_8SP_withoutOpt_coremark,112.820513,127487-138769,50117-56152,matrix_mul_matrix 76%; matrix_test 11%; matrix_mul_matrix_bitextract 11%; crc16 2%,matrix_mul_matrix 8; matrix_mul_matrix_bitextract 2; matrix_test 1,MATCH
+RV32IM_8SP_withoutOpt_dhrystone,112.820513,127487-138769,59357-64761,strcpy 38%; Proc_1 17%; main 16%; strcmp 14%; Proc_8 6%,main 5; strcpy 3; Proc_1 2; Proc_8 1,MATCH
+RV32I_5SP_coremark,45.000000,50850-55350,40721-44391,core_bench_list 100%,core_list_mergesort 6; core_bench_list 3; core_list_init 2,DIVERGED (netlist in core_list_init)
+RV32I_5SP_dhrystone,45.000000,50850-55350,43668-47471,strcpy 34%; main 16%; Proc_1 15%; strcmp 13%; Proc_8 6%,strcpy 4; main 4; Proc_1 2; strcmp 1,MATCH
+RV64IM_7SP_BRAM_Opt_coremark,83.076923,93876-102184,42741-48067,matrix_test 33%; crcu16 31%; core_bench_list 18%; calc_func 10%; core_list_mergesort 5%,matrix_test 4; core_bench_list 3; crcu16 2; calc_func 1; core_list_mergesort 1,MATCH
+RV64IM_7SP_BRAM_Opt_dhrystone,80.952381,91476-99571,47522-51828,strcpy 40%; main 18%; Proc_1 15%; strcmp 11%; Proc_8 6%,main 3; strcpy 3; Proc_6 2; strcmp 1; Proc_8 1; Proc_1 1,MATCH
+RV64IM_7SP_BRAM_coremark,58.000000,65540-71340,30746-33285,core_bench_list 100%,core_bench_list 11,MATCH
+RV64IM_7SP_BRAM_dhrystone,58.000000,65540-71340,34706-37891,strcpy 39%; main 17%; Proc_1 16%; strcmp 11%; Proc_8 6%,strcpy 4; Proc_1 1; strcmp 1; main 1; Proc_6 1; Proc_8 1; Func_2 1; Func_1 1,MATCH
+RV64IM_7SP_coremark,47.000000,53110-57810,26613-28747,core_bench_list 100%,core_bench_list 11,MATCH
+RV64IM_7SP_dhrystone,48.000000,54240-59040,31538-34420,strcpy 38%; main 18%; Proc_1 16%; strcmp 11%; Proc_8 7%,strcmp 3; strcpy 3; main 3; Proc_8 1; Proc_7 1,MATCH
+RV64IM_8SP_coremark,102.000000,115260-125460,43068-48603,matrix_test 42%; crcu16 30%; core_bench_list 11%; calc_func 10%; core_list_mergesort 5%,matrix_test 5; crcu16 3; core_bench_list 2; cmp_complex 1,MATCH
+RV64IM_8SP_dhrystone,102.000000,115260-125460,51166-55802,strcpy 40%; main 17%; Proc_1 14%; strcmp 11%; Proc_8 6%,strcpy 3; Proc_8 3; strcmp 2; main 2; Proc_7 1,MATCH
+RV64IM_8SP_withoutOpt_coremark,92.000000,103960-113160,39266-42561,core_bench_list 100%,core_list_init 11,DIVERGED (netlist in core_list_init)
+RV64IM_8SP_withoutOpt_dhrystone,96.000000,108480-118080,49335-53791,strcpy 39%; main 18%; Proc_1 15%; strcmp 11%; Proc_8 6%,out_uint 11,DIVERGED (PC frozen)
+RV64I_5SP_coremark,37.500000,42375-46125,33889-36960,core_bench_list 100%,core_bench_list 9; core_list_mergesort 2,DIVERGED (netlist in core_list_mergesort)
+RV64I_5SP_dhrystone,39.000000,44070-47970,37036-40304,strcpy 38%; main 17%; Proc_1 13%; strcmp 11%; Proc_8 6%,strcpy 3; Proc_8 2; main 2; Proc_1 2; Func_2 1; strcmp 1,MATCH

@@ -167,9 +167,9 @@ module HazardUnit (
 
         if (trap_done && (branch_prediction_miss || (EX_jump && !load_use_hazard))) begin
             IF_ID_flush = 1'b1;
-            ID_EX_flush = 1'b1;
+            ID_EX_flush = csr_ready;
             if (branch_prediction_miss) begin
-                EX_EX2_flush = 1'b1;
+                EX_EX2_flush = csr_ready;
             end
         end
 

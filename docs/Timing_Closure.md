@@ -50,7 +50,7 @@ A common principle underlies both pre-computation and deferral: an operation nee
 | Forwarding      | One-hot MUX conv.      | 4.1        | 11.2     | 15.4       |
 |                 | Retire fwd. elim.      | 4.9        | 10.1     | 15.0       |
 |                 | CSR fwd. elim.         | 5.7        | 9.0      | 14.7       |
-|                 | BR fwd. pre-reg.       | 4.0        | 10.4     | 15.4       |
+|                 | BR fwd. pre-reg.       | 5.0        | 10.4     | 15.4       |
 |                 | MEM fwd. data pre-reg. | 3.4        | 9.6      | 13.0       |
 |                 | WB fwd. data pre-reg.  | 4.5        | 7.6      | 12.1       |
 |                 | Encoded MUX restruct.  | 3.2        | 9.2      | 12.4       |

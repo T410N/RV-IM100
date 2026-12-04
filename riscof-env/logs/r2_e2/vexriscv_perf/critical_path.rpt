@@ -1,0 +1,88 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Nov 12 17:09:15 2026
+| Host         : khwl-ThinkPad-X1-Carbon-Gen-13 running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 1 -input_pins -file /home/khwl/Desktop/RV-IM100/riscof-env/logs/r2_e2/vexriscv_perf/critical_path.rpt
+| Design       : VexRiscv
+| Device       : 7a200t-sbg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.709ns  (required time - arrival time)
+  Source:                 memory_to_writeBack_MUL_LOW_reg[40]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            RegFilePlugin_regFile_reg_2/DIBDI[5]
+                            (rising edge-triggered cell RAMB18E1 clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (coreclk rise@5.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        5.202ns  (logic 2.085ns (40.082%)  route 3.117ns (59.918%))
+  Logic Levels:           7  (CARRY4=4 LUT2=2 LUT6=1)
+  Clock Path Skew:        -0.231ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.694ns = ( 6.694 - 5.000 ) 
+    Source Clock Delay      (SCD):    1.932ns
+    Clock Pessimism Removal (CPR):    0.007ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.932     1.932    clk
+    SLICE_X40Y98         FDRE                                         r  memory_to_writeBack_MUL_LOW_reg[40]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y98         FDRE (Prop_fdre_C_Q)         0.518     2.450 r  memory_to_writeBack_MUL_LOW_reg[40]/Q
+                         net (fo=2, routed)           0.782     3.232    memory_to_writeBack_MUL_LOW_reg_n_0_[40]
+    SLICE_X38Y98                                                      r  HazardSimplePlugin_writeBackBuffer_payload_data[10]_i_6/I0
+    SLICE_X38Y98         LUT2 (Prop_lut2_I0_O)        0.124     3.356 r  HazardSimplePlugin_writeBackBuffer_payload_data[10]_i_6/O
+                         net (fo=1, routed)           0.000     3.356    HazardSimplePlugin_writeBackBuffer_payload_data[10]_i_6_n_0
+    SLICE_X38Y98                                                      r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[10]_i_2/S[1]
+    SLICE_X38Y98         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     3.906 r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[10]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     3.906    HazardSimplePlugin_writeBackBuffer_payload_data_reg[10]_i_2_n_0
+    SLICE_X38Y99                                                      r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[14]_i_2/CI
+    SLICE_X38Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.020 r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[14]_i_2/CO[3]
+                         net (fo=1, routed)           0.001     4.020    HazardSimplePlugin_writeBackBuffer_payload_data_reg[14]_i_2_n_0
+    SLICE_X38Y100                                                     r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[18]_i_2/CI
+    SLICE_X38Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.134 r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[18]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     4.134    HazardSimplePlugin_writeBackBuffer_payload_data_reg[18]_i_2_n_0
+    SLICE_X38Y101                                                     r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[22]_i_2/CI
+    SLICE_X38Y101        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     4.373 r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[22]_i_2/O[2]
+                         net (fo=1, routed)           0.788     5.161    writeBack_MulPlugin_result[53]
+    SLICE_X29Y96                                                      r  DebugPlugin_busReadDataReg[21]_i_2/I5
+    SLICE_X29Y96         LUT6 (Prop_lut6_I5_O)        0.302     5.463 r  DebugPlugin_busReadDataReg[21]_i_2/O
+                         net (fo=5, routed)           0.467     5.930    HazardSimplePlugin_writeBackWrites_payload_data[21]
+    SLICE_X29Y97                                                      r  RegFilePlugin_regFile_reg_1_i_37/I1
+    SLICE_X29Y97         LUT2 (Prop_lut2_I1_O)        0.124     6.054 r  RegFilePlugin_regFile_reg_1_i_37/O
+                         net (fo=2, routed)           1.080     7.134    RegFilePlugin_regFile_reg_1_i_37_n_0
+    RAMB18_X1Y41         RAMB18E1                                     r  RegFilePlugin_regFile_reg_2/DIBDI[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=1014, unset)         1.694     6.694    clk
+    RAMB18_X1Y41         RAMB18E1                                     r  RegFilePlugin_regFile_reg_2/CLKBWRCLK
+                         clock pessimism              0.007     6.701    
+                         clock uncertainty           -0.035     6.666    
+    RAMB18_X1Y41         RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_DIBDI[5])
+                                                     -0.241     6.425    RegFilePlugin_regFile_reg_2
+  -------------------------------------------------------------------
+                         required time                          6.425    
+                         arrival time                          -7.134    
+  -------------------------------------------------------------------
+                         slack                                 -0.709    
+
+
+
+

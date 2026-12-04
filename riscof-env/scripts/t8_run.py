@@ -42,6 +42,8 @@ def prof(exe, args, tag):
 
 def board_image(v, bench):
     proj = f'{ROOT}/RV-IM100_RTL/project_files/RV{v[2:4]}s/SoCs/{v}_{"Dhry" if bench == "dhrystone" else "Coremark"}'
+    if os.environ.get('BOARD_ROOT'):   # R2: the routed sweep copies, RV-IM100_RTL/project_files/.sweep/r2/<v>_<bench>
+        proj = f"{os.environ['BOARD_ROOT']}/{v}_{bench}"
     xpr = glob.glob(f'{proj}/*.xpr')[0]
     base = os.path.splitext(xpr)[0]
     files = [f.replace('$PPRDIR', proj).replace('$PSRCDIR', base + '.srcs')
@@ -52,7 +54,7 @@ def board_image(v, bench):
 
 
 def one(v, bench):
-    t8 = f'{ENV}/build_t8/socs_{v}/Vsim_top'
+    t8 = f'{ENV}/{os.environ.get("T8_BUILD", "build_t8")}/socs_{v}/Vsim_top'
     ref = f'{ENV}/build/socs_{v}/Vsim_top'
     if bench in ('dhrystone', 'coremark'):
         img = board_image(v, bench)
@@ -64,7 +66,7 @@ def one(v, bench):
     b = prof(ref, args, f'{v}_{bench}_ref')
     buckets = {k[3:]: n for k, n in a.items() if k.startswith('t8_')}
     total = sum(buckets.values())
-    row = dict(variant=v, benchmark=bench, cycles=a['cycles'], retired=a['retired'],
+    row = dict(variant=v, benchmark=bench, image=os.path.basename(args[0][5:]), cycles=a['cycles'], retired=a['retired'],
                cpi=round(a['cycles'] / a['retired'], 4) if a['retired'] else '',
                partition_exact=(total == a['cycles']),
                same_as_production_sim=(a['cycles'] == b['cycles'] and a['retired'] == b['retired']))
@@ -79,11 +81,11 @@ def main():
     jobs = [(v, b) for v in VARIANTS for b in ['dhrystone', 'coremark'] + EMBENCH]
     with ThreadPoolExecutor(int(os.environ.get('JOBS', '6'))) as ex:
         rows = list(ex.map(lambda t: one(*t), jobs))
-    keys = ['variant', 'benchmark', 'cycles', 'retired', 'cpi', 'partition_exact', 'same_as_production_sim']
+    keys = ['variant', 'benchmark', 'image', 'cycles', 'retired', 'cpi', 'partition_exact', 'same_as_production_sim']
     order = ['retired_cycles', 'div_busy', 'mul_busy', 'load_use', 'exec_use', 'csr_not_ready', 'mispredict_flush',
              'taken_refill', 'jump_redirect', 'stall_other', 'frontend_empty']
     keys += [k for n in order for k in (n, n + '_pct') if any(k in r for r in rows)]
-    out = f'{ENV}/logs/t8_stall_breakdown.csv'
+    out = os.environ.get('T8_CSV', f'{ENV}/logs/t8_stall_breakdown.csv')
     with open(out, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=keys, extrasaction='ignore')
         w.writeheader()

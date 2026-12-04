@@ -18,7 +18,8 @@ set -uo pipefail
 ENV_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; ROOT="$ENV_DIR/.."
 source /tools/Xilinx/2025.2/Vivado/settings64.sh
 V="$1"; B="$2"; XPR="$ROOT/RV-IM100_RTL/project_files/$3"; TOP="$4"; WIN="${5:-100}"
-W="$ENV_DIR/saif_v2/${V}_${B}"
+# SAIF_DIR keeps a campaign apart (R2: SAIF_DIR=saif_r2); TOP=auto takes the top from the netlist log.
+W="$ENV_DIR/${SAIF_DIR:-saif_v2}/${V}_${B}"
 mkdir -p "$W"; cd "$W" || exit 1
 rm -f "$(dirname "$XPR")"/*.lock
 
@@ -27,6 +28,8 @@ if [ ! -s netlist.v ]; then
          -tclargs "$XPR" "$W" > netlist.log 2>&1
 fi
 [ -s netlist.v ] || { echo "!! $V/$B netlist failed"; exit 1; }
+[ "$TOP" = auto ] && TOP=$(sed -n 's/^TOP //p' netlist.log | head -1)
+[ -n "$TOP" ] || { echo "!! $V/$B no top"; exit 1; }
 
 cp "$XILINX_VIVADO/data/verilog/src/glbl.v" . 2>/dev/null
 sed "s/@TOP@/$TOP/" "$ENV_DIR/scripts/tb_saif.v.in" > tb_saif.v
@@ -50,7 +53,10 @@ set tb [lindex [get_objects -r /tb_saif/dut/tx_busy] 0]
 if {\$tb ne ""} { add_force \$tb 0; run 1000 us; remove_forces -all; puts "FASTFWD_DONE" }
 run 100 us
 set pcq [lindex [get_objects -r /tb_saif/dut/*/program_counter/Q] 0]
+# get_objects -r with a mid-path wildcard misses some netlists: walk the core scopes
+if {\$pcq eq ""} { foreach sc [get_scopes /tb_saif/dut/*] { set o [get_objects -quiet \$sc/program_counter/Q]; if {\$o ne ""} { set pcq [lindex \$o 0]; break } } }
 puts "PCOBJ \$pcq"
+if {\$pcq eq ""} { set pcq /tb_saif/uart_chars; puts "PCOBJ_MISSING" }
 set steps [expr {$WIN / 10}]
 for {set try 0} {\$try < 6} {incr try} {
     set u0 [get_value -radix dec /tb_saif/uart_chars]

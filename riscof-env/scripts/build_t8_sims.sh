@@ -26,7 +26,7 @@ set -euo pipefail
 ENV_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 for v in "$@"; do
-  src="$ENV_DIR/build/socs_$v/rtl"; out="$ENV_DIR/build_t8/socs_$v"
+  src="$ENV_DIR/build/socs_$v/rtl"; out="$ENV_DIR/${T8_OUT:-build_t8}/socs_$v"   # R2: T8_OUT=build_t8_r2
   rm -rf "$out"; mkdir -p "$out"; cp -r "$src" "$out/rtl"
   python3 - "$out/rtl" <<'PY'
 import sys, re, glob, os

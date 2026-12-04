@@ -1,0 +1,1681 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Nov 14 18:31:33 2026
+| Host         : khwl-ThinkPad-X1-Carbon-Gen-13 running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing_summary -max_paths 5 -report_unconstrained -file /home/khwl/Desktop/RV-IM100/riscof-env/logs/r2_e2/validity/ext_vexriscv_perf/timing_summary.rpt
+| Design       : VexRiscv
+| Device       : 7a200t-sbg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (113)
+6. checking no_output_delay (137)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (113)
+--------------------------------
+ There are 113 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (137)
+---------------------------------
+ There are 137 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -0.709     -113.130                    423                 1971        0.104        0.000                      0                 1971        2.000        0.000                       0                  1014  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock    Waveform(ns)         Period(ns)      Frequency(MHz)
+-----    ------------         ----------      --------------
+coreclk  {0.000 2.500}        5.000           200.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+coreclk            -0.709     -113.130                    423                 1971        0.104        0.000                      0                 1971        2.000        0.000                       0                  1014  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                                    
+(none)        coreclk                     
+(none)                      coreclk       
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  coreclk
+  To Clock:  coreclk
+
+Setup :          423  Failing Endpoints,  Worst Slack       -0.709ns,  Total Violation     -113.130ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.104ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        2.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.709ns  (required time - arrival time)
+  Source:                 memory_to_writeBack_MUL_LOW_reg[40]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            RegFilePlugin_regFile_reg_2/DIBDI[5]
+                            (rising edge-triggered cell RAMB18E1 clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (coreclk rise@5.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        5.202ns  (logic 2.085ns (40.082%)  route 3.117ns (59.918%))
+  Logic Levels:           7  (CARRY4=4 LUT2=2 LUT6=1)
+  Clock Path Skew:        -0.231ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.694ns = ( 6.694 - 5.000 ) 
+    Source Clock Delay      (SCD):    1.932ns
+    Clock Pessimism Removal (CPR):    0.007ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.932     1.932    clk
+    SLICE_X40Y98         FDRE                                         r  memory_to_writeBack_MUL_LOW_reg[40]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X40Y98         FDRE (Prop_fdre_C_Q)         0.518     2.450 r  memory_to_writeBack_MUL_LOW_reg[40]/Q
+                         net (fo=2, routed)           0.782     3.232    memory_to_writeBack_MUL_LOW_reg_n_0_[40]
+    SLICE_X38Y98         LUT2 (Prop_lut2_I0_O)        0.124     3.356 r  HazardSimplePlugin_writeBackBuffer_payload_data[10]_i_6/O
+                         net (fo=1, routed)           0.000     3.356    HazardSimplePlugin_writeBackBuffer_payload_data[10]_i_6_n_0
+    SLICE_X38Y98         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     3.906 r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[10]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     3.906    HazardSimplePlugin_writeBackBuffer_payload_data_reg[10]_i_2_n_0
+    SLICE_X38Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.020 r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[14]_i_2/CO[3]
+                         net (fo=1, routed)           0.001     4.020    HazardSimplePlugin_writeBackBuffer_payload_data_reg[14]_i_2_n_0
+    SLICE_X38Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.134 r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[18]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     4.134    HazardSimplePlugin_writeBackBuffer_payload_data_reg[18]_i_2_n_0
+    SLICE_X38Y101        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     4.373 r  HazardSimplePlugin_writeBackBuffer_payload_data_reg[22]_i_2/O[2]
+                         net (fo=1, routed)           0.788     5.161    writeBack_MulPlugin_result[53]
+    SLICE_X29Y96         LUT6 (Prop_lut6_I5_O)        0.302     5.463 r  DebugPlugin_busReadDataReg[21]_i_2/O
+                         net (fo=5, routed)           0.467     5.930    HazardSimplePlugin_writeBackWrites_payload_data[21]
+    SLICE_X29Y97         LUT2 (Prop_lut2_I1_O)        0.124     6.054 r  RegFilePlugin_regFile_reg_1_i_37/O
+                         net (fo=2, routed)           1.080     7.134    RegFilePlugin_regFile_reg_1_i_37_n_0
+    RAMB18_X1Y41         RAMB18E1                                     r  RegFilePlugin_regFile_reg_2/DIBDI[5]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=1014, unset)         1.694     6.694    clk
+    RAMB18_X1Y41         RAMB18E1                                     r  RegFilePlugin_regFile_reg_2/CLKBWRCLK
+                         clock pessimism              0.007     6.701    
+                         clock uncertainty           -0.035     6.666    
+    RAMB18_X1Y41         RAMB18E1 (Setup_ramb18e1_CLKBWRCLK_DIBDI[5])
+                                                     -0.241     6.425    RegFilePlugin_regFile_reg_2
+  -------------------------------------------------------------------
+                         required time                          6.425    
+                         arrival time                          -7.134    
+  -------------------------------------------------------------------
+                         slack                                 -0.709    
+
+Slack (VIOLATED) :        -0.664ns  (required time - arrival time)
+  Source:                 decode_to_execute_INSTRUCTION_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            decode_to_execute_RS2_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (coreclk rise@5.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        5.616ns  (logic 2.719ns (48.411%)  route 2.897ns (51.589%))
+  Logic Levels:           12  (CARRY4=7 LUT5=2 LUT6=3)
+  Clock Path Skew:        -0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.638ns = ( 6.638 - 5.000 ) 
+    Source Clock Delay      (SCD):    1.761ns
+    Clock Pessimism Removal (CPR):    0.079ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.761     1.761    clk
+    SLICE_X37Y101        FDRE                                         r  decode_to_execute_INSTRUCTION_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y101        FDRE (Prop_fdre_C_Q)         0.456     2.217 f  decode_to_execute_INSTRUCTION_reg[7]/Q
+                         net (fo=3, routed)           0.966     3.183    p_1_in2_in[0]
+    SLICE_X37Y97         LUT5 (Prop_lut5_I1_O)        0.124     3.307 r  execute_to_memory_SHIFT_RIGHT[31]_i_5/O
+                         net (fo=35, routed)          0.164     3.470    execute_to_memory_SHIFT_RIGHT[31]_i_5_n_0
+    SLICE_X37Y97         LUT6 (Prop_lut6_I4_O)        0.124     3.594 r  dBus_cmd_payload_mask[3]_INST_0_i_8/O
+                         net (fo=1, routed)           0.407     4.001    dBus_cmd_payload_mask[3]_INST_0_i_8_n_0
+    SLICE_X39Y97         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.656     4.657 r  dBus_cmd_payload_mask[3]_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     4.657    dBus_cmd_payload_mask[3]_INST_0_i_2_n_0
+    SLICE_X39Y98         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.771 r  dBus_cmd_payload_address[7]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.771    dBus_cmd_payload_address[7]_INST_0_i_1_n_0
+    SLICE_X39Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.885 r  dBus_cmd_payload_address[11]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.001     4.886    dBus_cmd_payload_address[11]_INST_0_i_1_n_0
+    SLICE_X39Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.000 r  dBus_cmd_payload_address[15]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.000    dBus_cmd_payload_address[15]_INST_0_i_1_n_0
+    SLICE_X39Y101        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.114 r  dBus_cmd_payload_address[19]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.114    dBus_cmd_payload_address[19]_INST_0_i_1_n_0
+    SLICE_X39Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.228 r  dBus_cmd_payload_address[23]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.228    dBus_cmd_payload_address[23]_INST_0_i_1_n_0
+    SLICE_X39Y103        CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239     5.467 r  dBus_cmd_payload_address[27]_INST_0_i_1/O[2]
+                         net (fo=1, routed)           0.484     5.951    _zz_execute_SrcPlugin_addSub[26]
+    SLICE_X39Y105        LUT6 (Prop_lut6_I5_O)        0.302     6.253 r  dBus_cmd_payload_address[26]_INST_0/O
+                         net (fo=1, routed)           0.295     6.549    dBus_cmd_payload_address[26]
+    SLICE_X39Y106        LUT6 (Prop_lut6_I4_O)        0.124     6.673 r  execute_to_memory_REGFILE_WRITE_DATA[26]_i_1/O
+                         net (fo=3, routed)           0.581     7.253    _zz_decode_RS2[26]
+    SLICE_X38Y108        LUT5 (Prop_lut5_I0_O)        0.124     7.377 r  decode_to_execute_RS2[26]_i_1/O
+                         net (fo=1, routed)           0.000     7.377    decode_RS2[26]
+    SLICE_X38Y108        FDRE                                         r  decode_to_execute_RS2_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=1014, unset)         1.638     6.638    clk
+    SLICE_X38Y108        FDRE                                         r  decode_to_execute_RS2_reg[26]/C
+                         clock pessimism              0.079     6.717    
+                         clock uncertainty           -0.035     6.682    
+    SLICE_X38Y108        FDRE (Setup_fdre_C_D)        0.032     6.714    decode_to_execute_RS2_reg[26]
+  -------------------------------------------------------------------
+                         required time                          6.714    
+                         arrival time                          -7.377    
+  -------------------------------------------------------------------
+                         slack                                 -0.664    
+
+Slack (VIOLATED) :        -0.654ns  (required time - arrival time)
+  Source:                 decode_to_execute_INSTRUCTION_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            execute_to_memory_REGFILE_WRITE_DATA_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (coreclk rise@5.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        5.447ns  (logic 2.787ns (51.168%)  route 2.660ns (48.832%))
+  Logic Levels:           12  (CARRY4=8 LUT5=1 LUT6=3)
+  Clock Path Skew:        -0.129ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.553ns = ( 6.553 - 5.000 ) 
+    Source Clock Delay      (SCD):    1.761ns
+    Clock Pessimism Removal (CPR):    0.079ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.761     1.761    clk
+    SLICE_X37Y101        FDRE                                         r  decode_to_execute_INSTRUCTION_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y101        FDRE (Prop_fdre_C_Q)         0.456     2.217 f  decode_to_execute_INSTRUCTION_reg[7]/Q
+                         net (fo=3, routed)           0.966     3.183    p_1_in2_in[0]
+    SLICE_X37Y97         LUT5 (Prop_lut5_I1_O)        0.124     3.307 r  execute_to_memory_SHIFT_RIGHT[31]_i_5/O
+                         net (fo=35, routed)          0.164     3.470    execute_to_memory_SHIFT_RIGHT[31]_i_5_n_0
+    SLICE_X37Y97         LUT6 (Prop_lut6_I4_O)        0.124     3.594 r  dBus_cmd_payload_mask[3]_INST_0_i_8/O
+                         net (fo=1, routed)           0.407     4.001    dBus_cmd_payload_mask[3]_INST_0_i_8_n_0
+    SLICE_X39Y97         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.656     4.657 r  dBus_cmd_payload_mask[3]_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     4.657    dBus_cmd_payload_mask[3]_INST_0_i_2_n_0
+    SLICE_X39Y98         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.771 r  dBus_cmd_payload_address[7]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.771    dBus_cmd_payload_address[7]_INST_0_i_1_n_0
+    SLICE_X39Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.885 r  dBus_cmd_payload_address[11]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.001     4.886    dBus_cmd_payload_address[11]_INST_0_i_1_n_0
+    SLICE_X39Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.000 r  dBus_cmd_payload_address[15]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.000    dBus_cmd_payload_address[15]_INST_0_i_1_n_0
+    SLICE_X39Y101        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.114 r  dBus_cmd_payload_address[19]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.114    dBus_cmd_payload_address[19]_INST_0_i_1_n_0
+    SLICE_X39Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.228 r  dBus_cmd_payload_address[23]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.228    dBus_cmd_payload_address[23]_INST_0_i_1_n_0
+    SLICE_X39Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.342 r  dBus_cmd_payload_address[27]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.342    dBus_cmd_payload_address[27]_INST_0_i_1_n_0
+    SLICE_X39Y104        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     5.655 r  dBus_cmd_payload_address[31]_INST_0_i_1/O[3]
+                         net (fo=3, routed)           0.603     6.258    _zz_execute_SrcPlugin_addSub[31]
+    SLICE_X42Y104        LUT6 (Prop_lut6_I5_O)        0.306     6.564 r  dBus_cmd_payload_address[31]_INST_0/O
+                         net (fo=2, routed)           0.176     6.740    dBus_cmd_payload_address[31]
+    SLICE_X42Y104        LUT6 (Prop_lut6_I2_O)        0.124     6.864 r  execute_to_memory_REGFILE_WRITE_DATA[31]_i_1/O
+                         net (fo=2, routed)           0.344     7.208    _zz_decode_RS2[31]
+    SLICE_X43Y103        FDRE                                         r  execute_to_memory_REGFILE_WRITE_DATA_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=1014, unset)         1.553     6.553    clk
+    SLICE_X43Y103        FDRE                                         r  execute_to_memory_REGFILE_WRITE_DATA_reg[31]/C
+                         clock pessimism              0.079     6.632    
+                         clock uncertainty           -0.035     6.597    
+    SLICE_X43Y103        FDRE (Setup_fdre_C_D)       -0.043     6.554    execute_to_memory_REGFILE_WRITE_DATA_reg[31]
+  -------------------------------------------------------------------
+                         required time                          6.554    
+                         arrival time                          -7.208    
+  -------------------------------------------------------------------
+                         slack                                 -0.654    
+
+Slack (VIOLATED) :        -0.651ns  (required time - arrival time)
+  Source:                 execute_arbitration_isValid_reg/C
+                            (rising edge-triggered cell FDCE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            RegFilePlugin_regFile_reg_2/ADDRARDADDR[7]
+                            (rising edge-triggered cell RAMB18E1 clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (coreclk rise@5.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        4.804ns  (logic 0.952ns (19.817%)  route 3.852ns (80.183%))
+  Logic Levels:           4  (LUT2=1 LUT5=1 LUT6=2)
+  Clock Path Skew:        -0.246ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.693ns = ( 6.693 - 5.000 ) 
+    Source Clock Delay      (SCD):    1.946ns
+    Clock Pessimism Removal (CPR):    0.007ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.946     1.946    clk
+    SLICE_X21Y94         FDCE                                         r  execute_arbitration_isValid_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X21Y94         FDCE (Prop_fdce_C_Q)         0.456     2.402 f  execute_arbitration_isValid_reg/Q
+                         net (fo=48, routed)          0.899     3.301    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/execute_arbitration_isValid
+    SLICE_X24Y98         LUT2 (Prop_lut2_I0_O)        0.124     3.425 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_6/O
+                         net (fo=3, routed)           0.679     4.103    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/execute_arbitration_isValid_reg
+    SLICE_X24Y98         LUT6 (Prop_lut6_I1_O)        0.124     4.227 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_21/O
+                         net (fo=189, routed)         0.878     5.105    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_ready_0
+    SLICE_X24Y98         LUT6 (Prop_lut6_I5_O)        0.124     5.229 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_4/O
+                         net (fo=53, routed)          0.494     5.723    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/FSM_onehot_IBusSimplePlugin_injector_port_state_reg[2]
+    SLICE_X25Y98         LUT5 (Prop_lut5_I1_O)        0.124     5.847 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/RegFilePlugin_regFile_reg_2_i_3/O
+                         net (fo=1, routed)           0.903     6.750    decode_RegFilePlugin_regFileReadAddress2[2]
+    RAMB18_X1Y41         RAMB18E1                                     r  RegFilePlugin_regFile_reg_2/ADDRARDADDR[7]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=1014, unset)         1.693     6.693    clk
+    RAMB18_X1Y41         RAMB18E1                                     r  RegFilePlugin_regFile_reg_2/CLKARDCLK
+                         clock pessimism              0.007     6.700    
+                         clock uncertainty           -0.035     6.665    
+    RAMB18_X1Y41         RAMB18E1 (Setup_ramb18e1_CLKARDCLK_ADDRARDADDR[7])
+                                                     -0.566     6.099    RegFilePlugin_regFile_reg_2
+  -------------------------------------------------------------------
+                         required time                          6.099    
+                         arrival time                          -6.750    
+  -------------------------------------------------------------------
+                         slack                                 -0.651    
+
+Slack (VIOLATED) :        -0.651ns  (required time - arrival time)
+  Source:                 decode_to_execute_INSTRUCTION_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            decode_to_execute_RS1_reg[28]/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (coreclk rise@5.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        5.603ns  (logic 2.813ns (50.202%)  route 2.790ns (49.798%))
+  Logic Levels:           13  (CARRY4=8 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.638ns = ( 6.638 - 5.000 ) 
+    Source Clock Delay      (SCD):    1.761ns
+    Clock Pessimism Removal (CPR):    0.079ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.761     1.761    clk
+    SLICE_X37Y101        FDRE                                         r  decode_to_execute_INSTRUCTION_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y101        FDRE (Prop_fdre_C_Q)         0.456     2.217 f  decode_to_execute_INSTRUCTION_reg[7]/Q
+                         net (fo=3, routed)           0.966     3.183    p_1_in2_in[0]
+    SLICE_X37Y97         LUT5 (Prop_lut5_I1_O)        0.124     3.307 r  execute_to_memory_SHIFT_RIGHT[31]_i_5/O
+                         net (fo=35, routed)          0.164     3.470    execute_to_memory_SHIFT_RIGHT[31]_i_5_n_0
+    SLICE_X37Y97         LUT6 (Prop_lut6_I4_O)        0.124     3.594 r  dBus_cmd_payload_mask[3]_INST_0_i_8/O
+                         net (fo=1, routed)           0.407     4.001    dBus_cmd_payload_mask[3]_INST_0_i_8_n_0
+    SLICE_X39Y97         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.656     4.657 r  dBus_cmd_payload_mask[3]_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     4.657    dBus_cmd_payload_mask[3]_INST_0_i_2_n_0
+    SLICE_X39Y98         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.771 r  dBus_cmd_payload_address[7]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     4.771    dBus_cmd_payload_address[7]_INST_0_i_1_n_0
+    SLICE_X39Y99         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.885 r  dBus_cmd_payload_address[11]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.001     4.886    dBus_cmd_payload_address[11]_INST_0_i_1_n_0
+    SLICE_X39Y100        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.000 r  dBus_cmd_payload_address[15]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.000    dBus_cmd_payload_address[15]_INST_0_i_1_n_0
+    SLICE_X39Y101        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.114 r  dBus_cmd_payload_address[19]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.114    dBus_cmd_payload_address[19]_INST_0_i_1_n_0
+    SLICE_X39Y102        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.228 r  dBus_cmd_payload_address[23]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.228    dBus_cmd_payload_address[23]_INST_0_i_1_n_0
+    SLICE_X39Y103        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.342 r  dBus_cmd_payload_address[27]_INST_0_i_1/CO[3]
+                         net (fo=1, routed)           0.000     5.342    dBus_cmd_payload_address[27]_INST_0_i_1_n_0
+    SLICE_X39Y104        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222     5.564 r  dBus_cmd_payload_address[31]_INST_0_i_1/O[0]
+                         net (fo=1, routed)           0.287     5.851    _zz_execute_SrcPlugin_addSub[28]
+    SLICE_X41Y104        LUT6 (Prop_lut6_I5_O)        0.299     6.150 r  dBus_cmd_payload_address[28]_INST_0/O
+                         net (fo=1, routed)           0.455     6.605    dBus_cmd_payload_address[28]
+    SLICE_X38Y107        LUT6 (Prop_lut6_I4_O)        0.124     6.729 r  execute_to_memory_REGFILE_WRITE_DATA[28]_i_1/O
+                         net (fo=3, routed)           0.511     7.240    _zz_decode_RS2[28]
+    SLICE_X38Y107        LUT6 (Prop_lut6_I3_O)        0.124     7.364 r  decode_to_execute_RS1[28]_i_1_comp/O
+                         net (fo=1, routed)           0.000     7.364    decode_RS1[28]
+    SLICE_X38Y107        FDRE                                         r  decode_to_execute_RS1_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=1014, unset)         1.638     6.638    clk
+    SLICE_X38Y107        FDRE                                         r  decode_to_execute_RS1_reg[28]/C
+                         clock pessimism              0.079     6.717    
+                         clock uncertainty           -0.035     6.682    
+    SLICE_X38Y107        FDRE (Setup_fdre_C_D)        0.032     6.714    decode_to_execute_RS1_reg[28]
+  -------------------------------------------------------------------
+                         required time                          6.714    
+                         arrival time                          -7.364    
+  -------------------------------------------------------------------
+                         slack                                 -0.651    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.104ns  (arrival time - required time)
+  Source:                 decode_to_execute_PC_reg[23]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            execute_to_memory_PC_reg[23]/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (coreclk rise@0.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        0.511ns  (logic 0.141ns (27.580%)  route 0.370ns (72.420%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.341ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.963ns
+    Source Clock Delay      (SCD):    0.617ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.617     0.617    clk
+    SLICE_X38Y103        FDRE                                         r  decode_to_execute_PC_reg[23]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X38Y103        FDRE (Prop_fdre_C_Q)         0.141     0.758 r  decode_to_execute_PC_reg[23]/Q
+                         net (fo=4, routed)           0.370     1.128    decode_to_execute_PC[23]
+    SLICE_X29Y96         FDRE                                         r  execute_to_memory_PC_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.963     0.963    clk
+    SLICE_X29Y96         FDRE                                         r  execute_to_memory_PC_reg[23]/C
+                         clock pessimism             -0.005     0.958    
+    SLICE_X29Y96         FDRE (Hold_fdre_C_D)         0.066     1.024    execute_to_memory_PC_reg[23]
+  -------------------------------------------------------------------
+                         required time                         -1.024    
+                         arrival time                           1.128    
+  -------------------------------------------------------------------
+                         slack                                  0.104    
+
+Slack (MET) :             0.115ns  (arrival time - required time)
+  Source:                 memory_to_writeBack_PC_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            CsrPlugin_mepc_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (coreclk rise@0.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        0.542ns  (logic 0.186ns (34.337%)  route 0.356ns (65.663%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.336ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.959ns
+    Source Clock Delay      (SCD):    0.618ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.618     0.618    clk
+    SLICE_X37Y102        FDRE                                         r  memory_to_writeBack_PC_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y102        FDRE (Prop_fdre_C_Q)         0.141     0.759 r  memory_to_writeBack_PC_reg[26]/Q
+                         net (fo=1, routed)           0.356     1.115    memory_to_writeBack_PC[26]
+    SLICE_X37Y92         LUT6 (Prop_lut6_I5_O)        0.045     1.160 r  CsrPlugin_mepc[26]_i_1/O
+                         net (fo=1, routed)           0.000     1.160    CsrPlugin_mepc[26]_i_1_n_0
+    SLICE_X37Y92         FDRE                                         r  CsrPlugin_mepc_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.959     0.959    clk
+    SLICE_X37Y92         FDRE                                         r  CsrPlugin_mepc_reg[26]/C
+                         clock pessimism             -0.005     0.954    
+    SLICE_X37Y92         FDRE (Hold_fdre_C_D)         0.091     1.045    CsrPlugin_mepc_reg[26]
+  -------------------------------------------------------------------
+                         required time                         -1.045    
+                         arrival time                           1.160    
+  -------------------------------------------------------------------
+                         slack                                  0.115    
+
+Slack (MET) :             0.119ns  (arrival time - required time)
+  Source:                 memory_to_writeBack_PC_reg[27]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            CsrPlugin_mepc_reg[27]/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (coreclk rise@0.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        0.547ns  (logic 0.186ns (34.006%)  route 0.361ns (65.994%))
+  Logic Levels:           1  (LUT6=1)
+  Clock Path Skew:        0.336ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.959ns
+    Source Clock Delay      (SCD):    0.618ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.618     0.618    clk
+    SLICE_X37Y102        FDRE                                         r  memory_to_writeBack_PC_reg[27]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y102        FDRE (Prop_fdre_C_Q)         0.141     0.759 r  memory_to_writeBack_PC_reg[27]/Q
+                         net (fo=1, routed)           0.361     1.120    memory_to_writeBack_PC[27]
+    SLICE_X37Y92         LUT6 (Prop_lut6_I5_O)        0.045     1.165 r  CsrPlugin_mepc[27]_i_1/O
+                         net (fo=1, routed)           0.000     1.165    CsrPlugin_mepc[27]_i_1_n_0
+    SLICE_X37Y92         FDRE                                         r  CsrPlugin_mepc_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.959     0.959    clk
+    SLICE_X37Y92         FDRE                                         r  CsrPlugin_mepc_reg[27]/C
+                         clock pessimism             -0.005     0.954    
+    SLICE_X37Y92         FDRE (Hold_fdre_C_D)         0.092     1.046    CsrPlugin_mepc_reg[27]
+  -------------------------------------------------------------------
+                         required time                         -1.046    
+                         arrival time                           1.165    
+  -------------------------------------------------------------------
+                         slack                                  0.119    
+
+Slack (MET) :             0.132ns  (arrival time - required time)
+  Source:                 decode_to_execute_INSTRUCTION_reg[26]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            execute_to_memory_BRANCH_CALC_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (coreclk rise@0.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        0.573ns  (logic 0.252ns (43.959%)  route 0.321ns (56.041%))
+  Logic Levels:           2  (CARRY4=1 LUT6=1)
+  Clock Path Skew:        0.336ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.959ns
+    Source Clock Delay      (SCD):    0.618ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.618     0.618    clk
+    SLICE_X37Y101        FDRE                                         r  decode_to_execute_INSTRUCTION_reg[26]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y101        FDRE (Prop_fdre_C_Q)         0.141     0.759 r  decode_to_execute_INSTRUCTION_reg[26]/Q
+                         net (fo=6, routed)           0.321     1.080    decode_to_execute_INSTRUCTION_reg_n_0_[26]
+    SLICE_X41Y93         LUT6 (Prop_lut6_I5_O)        0.045     1.125 r  execute_to_memory_BRANCH_CALC[7]_i_7/O
+                         net (fo=1, routed)           0.000     1.125    execute_to_memory_BRANCH_CALC[7]_i_7_n_0
+    SLICE_X41Y93         CARRY4 (Prop_carry4_S[2]_O[2])
+                                                      0.066     1.191 r  execute_to_memory_BRANCH_CALC_reg[7]_i_1/O[2]
+                         net (fo=1, routed)           0.000     1.191    execute_BranchPlugin_branchAdder[6]
+    SLICE_X41Y93         FDRE                                         r  execute_to_memory_BRANCH_CALC_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.959     0.959    clk
+    SLICE_X41Y93         FDRE                                         r  execute_to_memory_BRANCH_CALC_reg[6]/C
+                         clock pessimism             -0.005     0.954    
+    SLICE_X41Y93         FDRE (Hold_fdre_C_D)         0.105     1.059    execute_to_memory_BRANCH_CALC_reg[6]
+  -------------------------------------------------------------------
+                         required time                         -1.059    
+                         arrival time                           1.191    
+  -------------------------------------------------------------------
+                         slack                                  0.132    
+
+Slack (MET) :             0.141ns  (arrival time - required time)
+  Source:                 decode_to_execute_PC_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            DebugPlugin_busReadDataReg_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             coreclk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (coreclk rise@0.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        0.573ns  (logic 0.209ns (36.495%)  route 0.364ns (63.505%))
+  Logic Levels:           1  (LUT4=1)
+  Clock Path Skew:        0.341ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.964ns
+    Source Clock Delay      (SCD):    0.618ns
+    Clock Pessimism Removal (CPR):    0.005ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.618     0.618    clk
+    SLICE_X36Y100        FDRE                                         r  decode_to_execute_PC_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X36Y100        FDRE (Prop_fdre_C_Q)         0.164     0.782 r  decode_to_execute_PC_reg[12]/Q
+                         net (fo=4, routed)           0.364     1.146    decode_to_execute_PC[12]
+    SLICE_X30Y98         LUT4 (Prop_lut4_I0_O)        0.045     1.191 r  DebugPlugin_busReadDataReg[12]_i_1/O
+                         net (fo=1, routed)           0.000     1.191    DebugPlugin_busReadDataReg[12]_i_1_n_0
+    SLICE_X30Y98         FDRE                                         r  DebugPlugin_busReadDataReg_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.964     0.964    clk
+    SLICE_X30Y98         FDRE                                         r  DebugPlugin_busReadDataReg_reg[12]/C
+                         clock pessimism             -0.005     0.959    
+    SLICE_X30Y98         FDRE (Hold_fdre_C_D)         0.091     1.050    DebugPlugin_busReadDataReg_reg[12]
+  -------------------------------------------------------------------
+                         required time                         -1.050    
+                         arrival time                           1.191    
+  -------------------------------------------------------------------
+                         slack                                  0.141    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         coreclk
+Waveform(ns):       { 0.000 2.500 }
+Period(ns):         5.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.944         5.000       2.056      RAMB18_X1Y40  RegFilePlugin_regFile_reg_1/CLKARDCLK
+Min Period        n/a     RAMB18E1/CLKBWRCLK  n/a            2.944         5.000       2.056      RAMB18_X1Y40  RegFilePlugin_regFile_reg_1/CLKBWRCLK
+Min Period        n/a     RAMB18E1/CLKARDCLK  n/a            2.944         5.000       2.056      RAMB18_X1Y41  RegFilePlugin_regFile_reg_2/CLKARDCLK
+Min Period        n/a     RAMB18E1/CLKBWRCLK  n/a            2.944         5.000       2.056      RAMB18_X1Y41  RegFilePlugin_regFile_reg_2/CLKBWRCLK
+Min Period        n/a     DSP48E1/CLK         n/a            2.154         5.000       2.846      DSP48_X2Y38   execute_to_memory_MUL_HL_reg/CLK
+Low Pulse Width   Slow    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X29Y91  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[0]/C
+Low Pulse Width   Fast    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X29Y91  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[0]/C
+Low Pulse Width   Slow    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X31Y91  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[10]/C
+Low Pulse Width   Fast    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X31Y91  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[10]/C
+Low Pulse Width   Slow    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X31Y93  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[11]/C
+High Pulse Width  Slow    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X29Y91  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[0]/C
+High Pulse Width  Fast    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X29Y91  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[0]/C
+High Pulse Width  Slow    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X31Y91  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[10]/C
+High Pulse Width  Fast    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X31Y91  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[10]/C
+High Pulse Width  Slow    FDRE/C              n/a            0.500         2.500       2.000      SLICE_X31Y93  CsrPlugin_exceptionPortCtrl_exceptionContext_badAddr_reg[11]/C
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  
+
+Max Delay             3 Endpoints
+Min Delay             3 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dBus_rsp_ready
+                            (input port)
+  Destination:            iBus_cmd_valid
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.486ns  (logic 0.496ns (9.041%)  route 4.990ns (90.959%))
+  Logic Levels:           4  (LUT6=4)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  dBus_rsp_ready (IN)
+                         net (fo=2, unset)            0.973     0.973    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_rsp_ready
+    SLICE_X24Y99         LUT6 (Prop_lut6_I5_O)        0.124     1.097 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_valid_INST_0_i_1/O
+                         net (fo=45, routed)          0.515     1.612    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/execute_to_memory_IS_DIV_reg
+    SLICE_X24Y98         LUT6 (Prop_lut6_I0_O)        0.124     1.736 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_21/O
+                         net (fo=189, routed)         0.878     2.613    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_ready_0
+    SLICE_X24Y98         LUT6 (Prop_lut6_I5_O)        0.124     2.737 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_4/O
+                         net (fo=53, routed)          1.652     4.389    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/FSM_onehot_IBusSimplePlugin_injector_port_state_reg[2]
+    SLICE_X22Y91         LUT6 (Prop_lut6_I4_O)        0.124     4.513 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0/O
+                         net (fo=0)                   0.973     5.486    iBus_cmd_valid
+                                                                      r  iBus_cmd_valid (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 dBus_rsp_ready
+                            (input port)
+  Destination:            dBus_cmd_valid
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        3.267ns  (logic 0.248ns (7.591%)  route 3.019ns (92.409%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  dBus_rsp_ready (IN)
+                         net (fo=2, unset)            0.973     0.973    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_rsp_ready
+    SLICE_X24Y99         LUT6 (Prop_lut6_I5_O)        0.124     1.097 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_valid_INST_0_i_1/O
+                         net (fo=45, routed)          1.073     2.170    IBusSimplePlugin_rspJoin_rspBuffer_c_n_61
+    SLICE_X21Y96         LUT5 (Prop_lut5_I3_O)        0.124     2.294 r  dBus_cmd_valid_INST_0/O
+                         net (fo=0)                   0.973     3.267    dBus_cmd_valid
+                                                                      r  dBus_cmd_valid (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 debug_bus_cmd_payload_address[4]
+                            (input port)
+  Destination:            debug_bus_cmd_ready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.676ns  (logic 0.248ns (9.266%)  route 2.428ns (90.734%))
+  Logic Levels:           2  (LUT4=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  debug_bus_cmd_payload_address[4] (IN)
+                         net (fo=0)                   0.973     0.973    debug_bus_cmd_payload_address[4]
+    SLICE_X28Y89         LUT4 (Prop_lut4_I3_O)        0.124     1.097 r  debug_bus_cmd_ready_INST_0_i_1/O
+                         net (fo=3, routed)           0.482     1.579    debug_bus_cmd_ready_INST_0_i_1_n_0
+    SLICE_X26Y92         LUT6 (Prop_lut6_I5_O)        0.124     1.703 r  debug_bus_cmd_ready_INST_0/O
+                         net (fo=0)                   0.973     2.676    debug_bus_cmd_ready
+                                                                      r  debug_bus_cmd_ready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 debug_bus_cmd_payload_address[2]
+                            (input port)
+  Destination:            debug_bus_cmd_ready
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.865ns  (logic 0.045ns (5.201%)  route 0.820ns (94.799%))
+  Logic Levels:           1  (LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  debug_bus_cmd_payload_address[2] (IN)
+                         net (fo=3, unset)            0.410     0.410    debug_bus_cmd_payload_address[2]
+    SLICE_X26Y92         LUT6 (Prop_lut6_I4_O)        0.045     0.455 r  debug_bus_cmd_ready_INST_0/O
+                         net (fo=0)                   0.410     0.865    debug_bus_cmd_ready
+                                                                      r  debug_bus_cmd_ready (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 iBus_rsp_valid
+                            (input port)
+  Destination:            iBus_cmd_valid
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        1.047ns  (logic 0.090ns (8.594%)  route 0.957ns (91.406%))
+  Logic Levels:           2  (LUT6=2)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  iBus_rsp_valid (IN)
+                         net (fo=8, unset)            0.410     0.410    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_rsp_valid
+    SLICE_X20Y92         LUT6 (Prop_lut6_I5_O)        0.045     0.455 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_5/O
+                         net (fo=1, routed)           0.137     0.592    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_5_n_0
+    SLICE_X22Y91         LUT6 (Prop_lut6_I5_O)        0.045     0.637 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0/O
+                         net (fo=0)                   0.410     1.047    iBus_cmd_valid
+                                                                      r  iBus_cmd_valid (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 dBus_rsp_ready
+                            (input port)
+  Destination:            dBus_cmd_valid
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        1.334ns  (logic 0.090ns (6.745%)  route 1.244ns (93.255%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  dBus_rsp_ready (IN)
+                         net (fo=2, unset)            0.410     0.410    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_rsp_ready
+    SLICE_X24Y99         LUT6 (Prop_lut6_I5_O)        0.045     0.455 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_valid_INST_0_i_1/O
+                         net (fo=45, routed)          0.424     0.879    IBusSimplePlugin_rspJoin_rspBuffer_c_n_61
+    SLICE_X21Y96         LUT5 (Prop_lut5_I3_O)        0.045     0.924 r  dBus_cmd_valid_INST_0/O
+                         net (fo=0)                   0.410     1.334    dBus_cmd_valid
+                                                                      r  dBus_cmd_valid (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  coreclk
+  To Clock:  
+
+Max Delay           137 Endpoints
+Min Delay           137 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 decode_to_execute_INSTRUCTION_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dBus_cmd_payload_mask[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.504ns  (logic 1.498ns (23.030%)  route 5.006ns (76.970%))
+  Logic Levels:           5  (CARRY4=1 LUT5=1 LUT6=3)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.761     1.761    clk
+    SLICE_X37Y101        FDRE                                         r  decode_to_execute_INSTRUCTION_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y101        FDRE (Prop_fdre_C_Q)         0.456     2.217 f  decode_to_execute_INSTRUCTION_reg[7]/Q
+                         net (fo=3, routed)           0.966     3.183    p_1_in2_in[0]
+    SLICE_X37Y97         LUT5 (Prop_lut5_I1_O)        0.124     3.307 r  execute_to_memory_SHIFT_RIGHT[31]_i_5/O
+                         net (fo=35, routed)          0.164     3.470    execute_to_memory_SHIFT_RIGHT[31]_i_5_n_0
+    SLICE_X37Y97         LUT6 (Prop_lut6_I4_O)        0.124     3.594 r  dBus_cmd_payload_mask[3]_INST_0_i_8/O
+                         net (fo=1, routed)           0.407     4.001    dBus_cmd_payload_mask[3]_INST_0_i_8_n_0
+    SLICE_X39Y97         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.371     4.372 r  dBus_cmd_payload_mask[3]_INST_0_i_2/O[0]
+                         net (fo=2, routed)           0.714     5.086    _zz_execute_SrcPlugin_addSub[0]
+    SLICE_X40Y102        LUT6 (Prop_lut6_I5_O)        0.299     5.385 r  dBus_cmd_payload_address[0]_INST_0/O
+                         net (fo=5, routed)           1.783     7.168    dBus_cmd_payload_address[0]
+    SLICE_X46Y96         LUT6 (Prop_lut6_I3_O)        0.124     7.292 r  dBus_cmd_payload_mask[1]_INST_0/O
+                         net (fo=0)                   0.973     8.265    dBus_cmd_payload_mask[1]
+                                                                      r  dBus_cmd_payload_mask[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 decode_to_execute_INSTRUCTION_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dBus_cmd_payload_mask[2]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.494ns  (logic 1.498ns (23.066%)  route 4.996ns (76.934%))
+  Logic Levels:           5  (CARRY4=1 LUT5=1 LUT6=3)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.761     1.761    clk
+    SLICE_X37Y101        FDRE                                         r  decode_to_execute_INSTRUCTION_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y101        FDRE (Prop_fdre_C_Q)         0.456     2.217 f  decode_to_execute_INSTRUCTION_reg[7]/Q
+                         net (fo=3, routed)           0.966     3.183    p_1_in2_in[0]
+    SLICE_X37Y97         LUT5 (Prop_lut5_I1_O)        0.124     3.307 r  execute_to_memory_SHIFT_RIGHT[31]_i_5/O
+                         net (fo=35, routed)          0.164     3.470    execute_to_memory_SHIFT_RIGHT[31]_i_5_n_0
+    SLICE_X37Y97         LUT6 (Prop_lut6_I4_O)        0.124     3.594 r  dBus_cmd_payload_mask[3]_INST_0_i_8/O
+                         net (fo=1, routed)           0.407     4.001    dBus_cmd_payload_mask[3]_INST_0_i_8_n_0
+    SLICE_X39Y97         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.371     4.372 r  dBus_cmd_payload_mask[3]_INST_0_i_2/O[0]
+                         net (fo=2, routed)           0.714     5.086    _zz_execute_SrcPlugin_addSub[0]
+    SLICE_X40Y102        LUT6 (Prop_lut6_I5_O)        0.299     5.385 r  dBus_cmd_payload_address[0]_INST_0/O
+                         net (fo=5, routed)           1.773     7.158    dBus_cmd_payload_address[0]
+    SLICE_X46Y96         LUT6 (Prop_lut6_I0_O)        0.124     7.282 r  dBus_cmd_payload_mask[2]_INST_0/O
+                         net (fo=0)                   0.973     8.255    dBus_cmd_payload_mask[2]
+                                                                      r  dBus_cmd_payload_mask[2] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 _zz_IBusSimplePlugin_injector_decodeInput_payload_rsp_inst_reg[4]_replica/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            iBus_cmd_payload_pc[27]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.138ns  (logic 1.076ns (17.530%)  route 5.062ns (82.470%))
+  Logic Levels:           5  (LUT5=2 LUT6=3)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.943     1.943    clk
+    SLICE_X23Y90         FDRE                                         r  _zz_IBusSimplePlugin_injector_decodeInput_payload_rsp_inst_reg[4]_replica/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y90         FDRE (Prop_fdre_C_Q)         0.456     2.399 r  _zz_IBusSimplePlugin_injector_decodeInput_payload_rsp_inst_reg[4]_replica/Q
+                         net (fo=13, routed)          1.326     3.725    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/_zz__zz_decode_IS_CSR_400_repN_alias
+    SLICE_X28Y95         LUT6 (Prop_lut6_I3_O)        0.124     3.849 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_9/O
+                         net (fo=2, routed)           0.433     4.283    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/in0[0]
+    SLICE_X28Y94         LUT6 (Prop_lut6_I5_O)        0.124     4.407 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_payload_pc[31]_INST_0_i_8/O
+                         net (fo=1, routed)           0.560     4.967    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_payload_pc[31]_INST_0_i_8_n_0
+    SLICE_X25Y94         LUT5 (Prop_lut5_I4_O)        0.124     5.091 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_payload_pc[31]_INST_0_i_5/O
+                         net (fo=5, routed)           0.332     5.422    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/FSM_onehot_IBusSimplePlugin_injector_port_state_reg[3]
+    SLICE_X25Y95         LUT6 (Prop_lut6_I5_O)        0.124     5.546 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_payload_pc[31]_INST_0_i_4_replica/O
+                         net (fo=16, routed)          1.438     6.984    memory_arbitration_isValid_reg_repN_alias
+    SLICE_X22Y99         LUT5 (Prop_lut5_I0_O)        0.124     7.108 r  iBus_cmd_payload_pc[27]_INST_0/O
+                         net (fo=1, unset)            0.973     8.081    iBus_cmd_payload_pc[27]
+                                                                      r  iBus_cmd_payload_pc[27] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 decode_to_execute_INSTRUCTION_reg[7]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dBus_cmd_payload_mask[3]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.278ns  (logic 1.498ns (23.859%)  route 4.780ns (76.141%))
+  Logic Levels:           5  (CARRY4=1 LUT5=1 LUT6=3)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.761     1.761    clk
+    SLICE_X37Y101        FDRE                                         r  decode_to_execute_INSTRUCTION_reg[7]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y101        FDRE (Prop_fdre_C_Q)         0.456     2.217 f  decode_to_execute_INSTRUCTION_reg[7]/Q
+                         net (fo=3, routed)           0.966     3.183    p_1_in2_in[0]
+    SLICE_X37Y97         LUT5 (Prop_lut5_I1_O)        0.124     3.307 r  execute_to_memory_SHIFT_RIGHT[31]_i_5/O
+                         net (fo=35, routed)          0.164     3.470    execute_to_memory_SHIFT_RIGHT[31]_i_5_n_0
+    SLICE_X37Y97         LUT6 (Prop_lut6_I4_O)        0.124     3.594 r  dBus_cmd_payload_mask[3]_INST_0_i_8/O
+                         net (fo=1, routed)           0.407     4.001    dBus_cmd_payload_mask[3]_INST_0_i_8_n_0
+    SLICE_X39Y97         CARRY4 (Prop_carry4_S[0]_O[0])
+                                                      0.371     4.372 r  dBus_cmd_payload_mask[3]_INST_0_i_2/O[0]
+                         net (fo=2, routed)           0.714     5.086    _zz_execute_SrcPlugin_addSub[0]
+    SLICE_X40Y102        LUT6 (Prop_lut6_I5_O)        0.299     5.385 r  dBus_cmd_payload_address[0]_INST_0/O
+                         net (fo=5, routed)           1.557     6.942    dBus_cmd_payload_address[0]
+    SLICE_X46Y96         LUT6 (Prop_lut6_I0_O)        0.124     7.066 r  dBus_cmd_payload_mask[3]_INST_0/O
+                         net (fo=0)                   0.973     8.039    dBus_cmd_payload_mask[3]
+                                                                      r  dBus_cmd_payload_mask[3] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 _zz_IBusSimplePlugin_injector_decodeInput_payload_rsp_inst_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            iBus_cmd_payload_pc[25]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.085ns  (logic 2.311ns (37.977%)  route 3.774ns (62.023%))
+  Logic Levels:           9  (CARRY4=6 LUT4=2 LUT5=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.944     1.944    clk
+    SLICE_X23Y91         FDRE                                         r  _zz_IBusSimplePlugin_injector_decodeInput_payload_rsp_inst_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X23Y91         FDRE (Prop_fdre_C_Q)         0.456     2.400 r  _zz_IBusSimplePlugin_injector_decodeInput_payload_rsp_inst_reg[3]/Q
+                         net (fo=18, routed)          1.083     3.483    _zz_decode_IS_CSR_500
+    SLICE_X29Y92         LUT4 (Prop_lut4_I0_O)        0.124     3.607 r  IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_41/O
+                         net (fo=12, routed)          0.814     4.421    IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_41_n_0
+    SLICE_X27Y92         LUT4 (Prop_lut4_I2_O)        0.124     4.545 r  IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_40/O
+                         net (fo=1, routed)           0.000     4.545    IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_40_n_0
+    SLICE_X27Y92         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     5.077 r  IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_8/CO[3]
+                         net (fo=1, routed)           0.000     5.077    IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_8_n_0
+    SLICE_X27Y93         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.191 r  IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_7/CO[3]
+                         net (fo=1, routed)           0.000     5.191    IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_7_n_0
+    SLICE_X27Y94         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.305 r  IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_6/CO[3]
+                         net (fo=1, routed)           0.000     5.305    IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_6_n_0
+    SLICE_X27Y95         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.419 r  IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_5/CO[3]
+                         net (fo=1, routed)           0.000     5.419    IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_5_n_0
+    SLICE_X27Y96         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     5.533 r  IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_4/CO[3]
+                         net (fo=1, routed)           0.000     5.533    IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_4_n_0
+    SLICE_X27Y97         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313     5.846 r  IBusSimplePlugin_predictionJumpInterface_payload_inferred_i_3/O[3]
+                         net (fo=1, routed)           0.904     6.750    IBusSimplePlugin_predictionJumpInterface_payload[25]
+    SLICE_X21Y97         LUT5 (Prop_lut5_I1_O)        0.306     7.056 r  iBus_cmd_payload_pc[25]_INST_0/O
+                         net (fo=1, unset)            0.973     8.029    iBus_cmd_payload_pc[25]
+                                                                      r  iBus_cmd_payload_pc[25] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 decode_to_execute_INSTRUCTION_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dBus_cmd_payload_size[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.551ns  (logic 0.141ns (25.583%)  route 0.410ns (74.417%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.588     0.588    clk
+    SLICE_X43Y100        FDRE                                         r  decode_to_execute_INSTRUCTION_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X43Y100        FDRE (Prop_fdre_C_Q)         0.141     0.729 r  decode_to_execute_INSTRUCTION_reg[12]/Q
+                         net (fo=60, unset)           0.410     1.139    dBus_cmd_payload_size[0]
+                                                                      r  dBus_cmd_payload_size[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DebugPlugin_busReadDataReg_reg[20]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            debug_bus_rsp_data[20]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.551ns  (logic 0.141ns (25.583%)  route 0.410ns (74.417%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.616     0.616    clk
+    SLICE_X41Y108        FDRE                                         r  DebugPlugin_busReadDataReg_reg[20]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y108        FDRE (Prop_fdre_C_Q)         0.141     0.757 r  DebugPlugin_busReadDataReg_reg[20]/Q
+                         net (fo=0)                   0.410     1.167    debug_bus_rsp_data[20]
+                                                                      r  debug_bus_rsp_data[20] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DebugPlugin_busReadDataReg_reg[29]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            debug_bus_rsp_data[29]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.551ns  (logic 0.141ns (25.583%)  route 0.410ns (74.417%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.616     0.616    clk
+    SLICE_X37Y108        FDRE                                         r  DebugPlugin_busReadDataReg_reg[29]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y108        FDRE (Prop_fdre_C_Q)         0.141     0.757 r  DebugPlugin_busReadDataReg_reg[29]/Q
+                         net (fo=0)                   0.410     1.167    debug_bus_rsp_data[29]
+                                                                      r  debug_bus_rsp_data[29] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DebugPlugin_busReadDataReg_reg[31]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            debug_bus_rsp_data[31]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.551ns  (logic 0.141ns (25.583%)  route 0.410ns (74.417%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.617     0.617    clk
+    SLICE_X39Y105        FDRE                                         r  DebugPlugin_busReadDataReg_reg[31]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X39Y105        FDRE (Prop_fdre_C_Q)         0.141     0.758 r  DebugPlugin_busReadDataReg_reg[31]/Q
+                         net (fo=0)                   0.410     1.168    debug_bus_rsp_data[31]
+                                                                      r  debug_bus_rsp_data[31] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 decode_to_execute_RS2_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            dBus_cmd_payload_data[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.551ns  (logic 0.141ns (25.583%)  route 0.410ns (74.417%))
+  Logic Levels:           0  
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.618     0.618    clk
+    SLICE_X37Y100        FDRE                                         r  decode_to_execute_RS2_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y100        FDRE (Prop_fdre_C_Q)         0.141     0.759 r  decode_to_execute_RS2_reg[0]/Q
+                         net (fo=8, unset)            0.410     1.169    execute_RS2[0]
+                                                                      r  dBus_cmd_payload_data[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  coreclk
+
+Max Delay           892 Endpoints
+Min Delay           892 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 dBus_rsp_ready
+                            (input port)
+  Destination:            IBusSimplePlugin_rspJoin_rspBuffer_discardCounter_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        4.693ns  (logic 0.620ns (13.210%)  route 4.073ns (86.790%))
+  Logic Levels:           5  (LUT5=1 LUT6=4)
+  Clock Path Skew:        1.817ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.817ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  dBus_rsp_ready (IN)
+                         net (fo=2, unset)            0.973     0.973    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_rsp_ready
+    SLICE_X24Y99         LUT6 (Prop_lut6_I5_O)        0.124     1.097 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_valid_INST_0_i_1/O
+                         net (fo=45, routed)          0.515     1.612    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/execute_to_memory_IS_DIV_reg
+    SLICE_X24Y98         LUT6 (Prop_lut6_I0_O)        0.124     1.736 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_21/O
+                         net (fo=189, routed)         0.878     2.613    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_ready_0
+    SLICE_X24Y98         LUT6 (Prop_lut6_I5_O)        0.124     2.737 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_4/O
+                         net (fo=53, routed)          1.068     3.805    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/FSM_onehot_IBusSimplePlugin_injector_port_state_reg[2]
+    SLICE_X21Y94         LUT6 (Prop_lut6_I2_O)        0.124     3.929 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_rspJoin_rspBuffer_discardCounter[2]_i_2/O
+                         net (fo=5, routed)           0.640     4.569    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_rspJoin_rspBuffer_discardCounter[2]_i_2_n_0
+    SLICE_X22Y92         LUT5 (Prop_lut5_I1_O)        0.124     4.693 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_rspJoin_rspBuffer_discardCounter[0]_i_1/O
+                         net (fo=1, routed)           0.000     4.693    IBusSimplePlugin_rspJoin_rspBuffer_c_n_2
+    SLICE_X22Y92         FDCE                                         r  IBusSimplePlugin_rspJoin_rspBuffer_discardCounter_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.817     1.817    clk
+    SLICE_X22Y92         FDCE                                         r  IBusSimplePlugin_rspJoin_rspBuffer_discardCounter_reg[0]/C
+
+Slack:                    inf
+  Source:                 dBus_rsp_ready
+                            (input port)
+  Destination:            IBusSimplePlugin_pending_value_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        4.675ns  (logic 0.620ns (13.261%)  route 4.055ns (86.739%))
+  Logic Levels:           5  (LUT3=1 LUT6=4)
+  Clock Path Skew:        1.817ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.817ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  dBus_rsp_ready (IN)
+                         net (fo=2, unset)            0.973     0.973    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_rsp_ready
+    SLICE_X24Y99         LUT6 (Prop_lut6_I5_O)        0.124     1.097 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_valid_INST_0_i_1/O
+                         net (fo=45, routed)          0.515     1.612    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/execute_to_memory_IS_DIV_reg
+    SLICE_X24Y98         LUT6 (Prop_lut6_I0_O)        0.124     1.736 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_21/O
+                         net (fo=189, routed)         0.878     2.613    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_ready_0
+    SLICE_X24Y98         LUT6 (Prop_lut6_I5_O)        0.124     2.737 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_4/O
+                         net (fo=53, routed)          1.068     3.805    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/FSM_onehot_IBusSimplePlugin_injector_port_state_reg[2]
+    SLICE_X21Y94         LUT6 (Prop_lut6_I2_O)        0.124     3.929 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_rspJoin_rspBuffer_discardCounter[2]_i_2/O
+                         net (fo=5, routed)           0.622     4.551    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_rspJoin_rspBuffer_discardCounter[2]_i_2_n_0
+    SLICE_X22Y93         LUT3 (Prop_lut3_I1_O)        0.124     4.675 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_pending_value[0]_i_1/O
+                         net (fo=1, routed)           0.000     4.675    IBusSimplePlugin_rspJoin_rspBuffer_c_n_5
+    SLICE_X22Y93         FDCE                                         r  IBusSimplePlugin_pending_value_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.817     1.817    clk
+    SLICE_X22Y93         FDCE                                         r  IBusSimplePlugin_pending_value_reg[0]/C
+
+Slack:                    inf
+  Source:                 dBus_rsp_ready
+                            (input port)
+  Destination:            _zz_IBusSimplePlugin_iBusRsp_stages_0_output_toEvent_m2sPipe_valid_reg/D
+                            (rising edge-triggered cell FDCE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        4.616ns  (logic 0.620ns (13.431%)  route 3.996ns (86.569%))
+  Logic Levels:           5  (LUT4=1 LUT6=4)
+  Clock Path Skew:        1.817ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.817ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  dBus_rsp_ready (IN)
+                         net (fo=2, unset)            0.973     0.973    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_rsp_ready
+    SLICE_X24Y99         LUT6 (Prop_lut6_I5_O)        0.124     1.097 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_valid_INST_0_i_1/O
+                         net (fo=45, routed)          0.515     1.612    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/execute_to_memory_IS_DIV_reg
+    SLICE_X24Y98         LUT6 (Prop_lut6_I0_O)        0.124     1.736 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_21/O
+                         net (fo=189, routed)         0.878     2.613    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_ready_0
+    SLICE_X24Y98         LUT6 (Prop_lut6_I5_O)        0.124     2.737 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_4/O
+                         net (fo=53, routed)          0.978     3.715    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/FSM_onehot_IBusSimplePlugin_injector_port_state_reg[2]
+    SLICE_X22Y92         LUT6 (Prop_lut6_I3_O)        0.124     3.839 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_pending_value[2]_i_2/O
+                         net (fo=5, routed)           0.653     4.492    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_fetchPc_output_fire
+    SLICE_X22Y91         LUT4 (Prop_lut4_I0_O)        0.124     4.616 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/_zz_IBusSimplePlugin_iBusRsp_stages_0_output_toEvent_m2sPipe_valid_i_1/O
+                         net (fo=1, routed)           0.000     4.616    IBusSimplePlugin_rspJoin_rspBuffer_c_n_75
+    SLICE_X22Y91         FDCE                                         r  _zz_IBusSimplePlugin_iBusRsp_stages_0_output_toEvent_m2sPipe_valid_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.817     1.817    clk
+    SLICE_X22Y91         FDCE                                         r  _zz_IBusSimplePlugin_iBusRsp_stages_0_output_toEvent_m2sPipe_valid_reg/C
+
+Slack:                    inf
+  Source:                 dBus_rsp_ready
+                            (input port)
+  Destination:            IBusSimplePlugin_fetchPc_inc_reg/D
+                            (rising edge-triggered cell FDCE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        4.605ns  (logic 0.620ns (13.464%)  route 3.985ns (86.536%))
+  Logic Levels:           5  (LUT4=1 LUT6=4)
+  Clock Path Skew:        1.817ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.817ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  dBus_rsp_ready (IN)
+                         net (fo=2, unset)            0.973     0.973    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_rsp_ready
+    SLICE_X24Y99         LUT6 (Prop_lut6_I5_O)        0.124     1.097 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_valid_INST_0_i_1/O
+                         net (fo=45, routed)          0.515     1.612    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/execute_to_memory_IS_DIV_reg
+    SLICE_X24Y98         LUT6 (Prop_lut6_I0_O)        0.124     1.736 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_21/O
+                         net (fo=189, routed)         0.878     2.613    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_ready_0
+    SLICE_X24Y98         LUT6 (Prop_lut6_I5_O)        0.124     2.737 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_4/O
+                         net (fo=53, routed)          0.978     3.715    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/FSM_onehot_IBusSimplePlugin_injector_port_state_reg[2]
+    SLICE_X22Y92         LUT6 (Prop_lut6_I3_O)        0.124     3.839 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_pending_value[2]_i_2/O
+                         net (fo=5, routed)           0.642     4.481    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_fetchPc_output_fire
+    SLICE_X22Y92         LUT4 (Prop_lut4_I3_O)        0.124     4.605 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_fetchPc_inc_i_1/O
+                         net (fo=1, routed)           0.000     4.605    IBusSimplePlugin_rspJoin_rspBuffer_c_n_74
+    SLICE_X22Y92         FDCE                                         r  IBusSimplePlugin_fetchPc_inc_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.817     1.817    clk
+    SLICE_X22Y92         FDCE                                         r  IBusSimplePlugin_fetchPc_inc_reg/C
+
+Slack:                    inf
+  Source:                 dBus_rsp_ready
+                            (input port)
+  Destination:            IBusSimplePlugin_pending_value_reg[2]/D
+                            (rising edge-triggered cell FDCE clocked by coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        4.521ns  (logic 0.620ns (13.712%)  route 3.901ns (86.288%))
+  Logic Levels:           5  (LUT5=1 LUT6=4)
+  Clock Path Skew:        1.817ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.817ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  dBus_rsp_ready (IN)
+                         net (fo=2, unset)            0.973     0.973    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_rsp_ready
+    SLICE_X24Y99         LUT6 (Prop_lut6_I5_O)        0.124     1.097 f  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_valid_INST_0_i_1/O
+                         net (fo=45, routed)          0.515     1.612    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/execute_to_memory_IS_DIV_reg
+    SLICE_X24Y98         LUT6 (Prop_lut6_I0_O)        0.124     1.736 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_21/O
+                         net (fo=189, routed)         0.878     2.613    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/dBus_cmd_ready_0
+    SLICE_X24Y98         LUT6 (Prop_lut6_I5_O)        0.124     2.737 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/iBus_cmd_valid_INST_0_i_4/O
+                         net (fo=53, routed)          1.068     3.805    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/FSM_onehot_IBusSimplePlugin_injector_port_state_reg[2]
+    SLICE_X21Y94         LUT6 (Prop_lut6_I2_O)        0.124     3.929 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_rspJoin_rspBuffer_discardCounter[2]_i_2/O
+                         net (fo=5, routed)           0.468     4.397    IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_rspJoin_rspBuffer_discardCounter[2]_i_2_n_0
+    SLICE_X22Y93         LUT5 (Prop_lut5_I2_O)        0.124     4.521 r  IBusSimplePlugin_rspJoin_rspBuffer_c/fifo/IBusSimplePlugin_pending_value[2]_i_1/O
+                         net (fo=1, routed)           0.000     4.521    IBusSimplePlugin_rspJoin_rspBuffer_c_n_3
+    SLICE_X22Y93         FDCE                                         r  IBusSimplePlugin_pending_value_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         1.817     1.817    clk
+    SLICE_X22Y93         FDCE                                         r  IBusSimplePlugin_pending_value_reg[2]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 reset
+                            (input port)
+  Destination:            CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_decode_reg/CLR
+                            (removal check against rising-edge clock coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.410ns  (logic 0.000ns (0.000%)  route 0.410ns (100.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.966ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.966ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  reset (IN)
+                         net (fo=76, unset)           0.410     0.410    reset
+    SLICE_X22Y91         FDCE                                         f  CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_decode_reg/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.966     0.966    clk
+    SLICE_X22Y91         FDCE                                         r  CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_decode_reg/C
+
+Slack:                    inf
+  Source:                 reset
+                            (input port)
+  Destination:            CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_execute_reg/CLR
+                            (removal check against rising-edge clock coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.410ns  (logic 0.000ns (0.000%)  route 0.410ns (100.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.964ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.964ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  reset (IN)
+                         net (fo=76, unset)           0.410     0.410    reset
+    SLICE_X27Y91         FDCE                                         f  CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_execute_reg/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.964     0.964    clk
+    SLICE_X27Y91         FDCE                                         r  CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_execute_reg/C
+
+Slack:                    inf
+  Source:                 reset
+                            (input port)
+  Destination:            CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_memory_reg/CLR
+                            (removal check against rising-edge clock coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.410ns  (logic 0.000ns (0.000%)  route 0.410ns (100.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.962ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.962ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  reset (IN)
+                         net (fo=76, unset)           0.410     0.410    reset
+    SLICE_X29Y92         FDCE                                         f  CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_memory_reg/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.962     0.962    clk
+    SLICE_X29Y92         FDCE                                         r  CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_memory_reg/C
+
+Slack:                    inf
+  Source:                 reset
+                            (input port)
+  Destination:            CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_writeBack_reg_inv/PRE
+                            (removal check against rising-edge clock coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.410ns  (logic 0.000ns (0.000%)  route 0.410ns (100.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.963ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.963ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  reset (IN)
+                         net (fo=76, unset)           0.410     0.410    reset
+    SLICE_X30Y93         FDPE                                         f  CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_writeBack_reg_inv/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.963     0.963    clk
+    SLICE_X30Y93         FDPE                                         r  CsrPlugin_exceptionPortCtrl_exceptionValidsRegs_writeBack_reg_inv/C
+
+Slack:                    inf
+  Source:                 reset
+                            (input port)
+  Destination:            CsrPlugin_hadException_reg/CLR
+                            (removal check against rising-edge clock coreclk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        0.410ns  (logic 0.000ns (0.000%)  route 0.410ns (100.000%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.962ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.962ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  reset (IN)
+                         net (fo=76, unset)           0.410     0.410    reset
+    SLICE_X31Y90         FDCE                                         f  CsrPlugin_hadException_reg/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1014, unset)         0.962     0.962    clk
+    SLICE_X31Y90         FDCE                                         r  CsrPlugin_hadException_reg/C
+
+
+
+
+

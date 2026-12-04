@@ -7,12 +7,15 @@
  * its load address in ROM into RAM (there is no loader, and the harness only
  * writes the ROM image), zero .bss, and install a trap vector.
  *
- * The nops around every CSR access are deliberate.  The CSR read path takes
- * two cycles and is not interlocked against a preceding register write, so
- * `la t0, X` immediately followed by `csrw mtvec, t0` reads a stale t0 on the
- * deeper pipelines.  Padding here rather than in the RTL keeps the design
- * under test byte-identical to what was synthesized.  Nothing else in this
- * file pads, so ordinary data hazards are still exercised by the tests.
+ * The nops around every CSR access are deliberate.  R1 added them because
+ * `la t0, X` directly before `csrw mtvec, t0` was thought to write a stale t0
+ * on the deeper pipelines.  directed/csr_hazard.py (R2) shows that the
+ * register operand of a CSR write is correct on all variants.  The hazard
+ * that does exist is CSR-to-CSR: a CSR read within 3-5 instructions of a
+ * write to the same CSR returns the old value (revision_r2/RTL_defects_R2.md,
+ * N5).  The padding covers that, and is kept unchanged so that the R1 and R2
+ * runs assemble identically.  Nothing else in this file pads, so ordinary
+ * data hazards are still exercised by the tests.
  */
 
 /* No tohost/fromhost pair: the suite never references them, and halting is a

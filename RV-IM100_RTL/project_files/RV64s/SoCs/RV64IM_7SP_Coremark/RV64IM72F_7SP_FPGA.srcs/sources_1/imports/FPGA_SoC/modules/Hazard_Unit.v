@@ -179,10 +179,10 @@ module HazardUnit (
             IO_ID_flush = 1'b1;
             if (branch_prediction_miss) begin
                 ID_EX_flush = 1'b1;
-                EX_EX2_flush = 1'b1;
+                EX_EX2_flush = csr_ready;
             end
             else if (EX_jump && !load_use_hazard && !pth_done_flush) begin
-                ID_EX_flush = 1'b1;
+                ID_EX_flush = csr_ready;
             end
         end
 

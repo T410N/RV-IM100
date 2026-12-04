@@ -1,0 +1,140 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Nov 12 16:57:21 2026
+| Host         : khwl-ThinkPad-X1-Carbon-Gen-13 running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 1 -input_pins -file /home/khwl/Desktop/RV-IM100/riscof-env/logs/r2_e2/RV64IM_7SP_BRAM/critical_path.rpt
+| Design       : RV64IM72F6SP_CORE
+| Device       : 7a200t-sbg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -10.338ns  (required time - arrival time)
+  Source:                 ex_mem_register/MEM_alu_result_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            ex_ex2_register/EX2_alu_zero_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        15.239ns  (logic 4.481ns (29.405%)  route 10.758ns (70.595%))
+  Logic Levels:           23  (CARRY4=9 LUT3=2 LUT5=2 LUT6=10)
+  Clock Path Skew:        -0.143ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.710ns = ( 6.710 - 5.000 ) 
+    Source Clock Delay      (SCD):    1.940ns
+    Clock Pessimism Removal (CPR):    0.087ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=4367, unset)         1.940     1.940    ex_mem_register/clk
+    SLICE_X22Y64         FDRE                                         r  ex_mem_register/MEM_alu_result_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X22Y64         FDRE (Prop_fdre_C_Q)         0.518     2.458 f  ex_mem_register/MEM_alu_result_reg[1]/Q
+                         net (fo=26, routed)          0.715     3.173    ex_mem_register/MEM_alu_result_reg[63]_0[1]
+    SLICE_X23Y65                                                      f  ex_mem_register/dm_write_enable_INST_0_i_28/I0
+    SLICE_X23Y65         LUT3 (Prop_lut3_I0_O)        0.124     3.297 r  ex_mem_register/dm_write_enable_INST_0_i_28/O
+                         net (fo=1, routed)           0.000     3.297    ex_mem_register/dm_write_enable_INST_0_i_28_n_0
+    SLICE_X23Y65                                                      r  ex_mem_register/dm_write_enable_INST_0_i_20/S[0]
+    SLICE_X23Y65         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     3.829 r  ex_mem_register/dm_write_enable_INST_0_i_20/CO[3]
+                         net (fo=1, routed)           0.000     3.829    ex_mem_register/dm_write_enable_INST_0_i_20_n_0
+    SLICE_X23Y66                                                      r  ex_mem_register/dm_write_enable_INST_0_i_15/CI
+    SLICE_X23Y66         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     3.943 r  ex_mem_register/dm_write_enable_INST_0_i_15/CO[3]
+                         net (fo=1, routed)           0.000     3.943    ex_mem_register/dm_write_enable_INST_0_i_15_n_0
+    SLICE_X23Y67                                                      r  ex_mem_register/dm_write_enable_INST_0_i_10/CI
+    SLICE_X23Y67         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.057 r  ex_mem_register/dm_write_enable_INST_0_i_10/CO[3]
+                         net (fo=1, routed)           0.000     4.057    ex_mem_register/dm_write_enable_INST_0_i_10_n_0
+    SLICE_X23Y68                                                      r  ex_mem_register/dm_write_enable_INST_0_i_5/CI
+    SLICE_X23Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.171 r  ex_mem_register/dm_write_enable_INST_0_i_5/CO[3]
+                         net (fo=1, routed)           0.000     4.171    ex_mem_register/dm_write_enable_INST_0_i_5_n_0
+    SLICE_X23Y69                                                      r  ex_mem_register/dm_write_enable_INST_0_i_2/CI
+    SLICE_X23Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     4.285 r  ex_mem_register/dm_write_enable_INST_0_i_2/CO[3]
+                         net (fo=1, routed)           0.000     4.285    ex_mem_register/dm_write_enable_INST_0_i_2_n_0
+    SLICE_X23Y70                                                      r  ex_mem_register/dm_write_enable_INST_0_i_1/CI
+    SLICE_X23Y70         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157     4.442 r  ex_mem_register/dm_write_enable_INST_0_i_1/CO[1]
+                         net (fo=172, routed)         1.143     5.585    ex_mem_register/mmio_uart_status_hit
+    SLICE_X30Y71                                                      r  ex_mem_register/WB_byte_enable_logic_register_file_write_data[4]_i_7/I0
+    SLICE_X30Y71         LUT6 (Prop_lut6_I0_O)        0.329     5.914 f  ex_mem_register/WB_byte_enable_logic_register_file_write_data[4]_i_7/O
+                         net (fo=1, routed)           0.485     6.398    ex_mem_register/WB_byte_enable_logic_register_file_write_data[4]_i_7_n_0
+    SLICE_X31Y70                                                      f  ex_mem_register/WB_byte_enable_logic_register_file_write_data[4]_i_4/I2
+    SLICE_X31Y70         LUT6 (Prop_lut6_I2_O)        0.124     6.522 f  ex_mem_register/WB_byte_enable_logic_register_file_write_data[4]_i_4/O
+                         net (fo=1, routed)           0.433     6.956    ex_mem_register/WB_byte_enable_logic_register_file_write_data[4]_i_4_n_0
+    SLICE_X32Y70                                                      f  ex_mem_register/WB_byte_enable_logic_register_file_write_data[4]_i_1/I4
+    SLICE_X32Y70         LUT6 (Prop_lut6_I4_O)        0.124     7.080 f  ex_mem_register/WB_byte_enable_logic_register_file_write_data[4]_i_1/O
+                         net (fo=2, routed)           0.312     7.392    ex_mem_register/D[4]
+    SLICE_X32Y71                                                      f  ex_mem_register/dividend_reg[4]_i_5/I5
+    SLICE_X32Y71         LUT6 (Prop_lut6_I5_O)        0.124     7.516 f  ex_mem_register/dividend_reg[4]_i_5/O
+                         net (fo=3, routed)           0.500     8.016    id_ex_register/MEM_forward_data_value[4]
+    SLICE_X33Y71                                                      f  id_ex_register/dividend_reg[4]_i_3/I0
+    SLICE_X33Y71         LUT6 (Prop_lut6_I0_O)        0.124     8.140 f  id_ex_register/dividend_reg[4]_i_3/O
+                         net (fo=5, routed)           0.489     8.629    id_ex_register/dividend_reg[4]_i_3_n_0
+    SLICE_X37Y72                                                      f  id_ex_register/dividend_reg[4]_i_1/I1
+    SLICE_X37Y72         LUT5 (Prop_lut5_I1_O)        0.124     8.753 f  id_ex_register/dividend_reg[4]_i_1/O
+                         net (fo=37, routed)          1.807    10.560    id_ex_register/src_A[4]
+    SLICE_X45Y86                                                      f  id_ex_register/EX2_alu_result[51]_i_23/I2
+    SLICE_X45Y86         LUT5 (Prop_lut5_I2_O)        0.124    10.684 f  id_ex_register/EX2_alu_result[51]_i_23/O
+                         net (fo=2, routed)           0.925    11.609    id_ex_register/EX2_alu_result[51]_i_23_n_0
+    SLICE_X45Y90                                                      f  id_ex_register/EX2_alu_result[51]_i_16/I0
+    SLICE_X45Y90         LUT3 (Prop_lut3_I0_O)        0.124    11.733 f  id_ex_register/EX2_alu_result[51]_i_16/O
+                         net (fo=4, routed)           0.917    12.649    id_ex_register/EX2_alu_result[51]_i_16_n_0
+    SLICE_X46Y88                                                      f  id_ex_register/EX2_alu_result[45]_i_10/I4
+    SLICE_X46Y88         LUT6 (Prop_lut6_I4_O)        0.124    12.773 f  id_ex_register/EX2_alu_result[45]_i_10/O
+                         net (fo=2, routed)           1.152    13.926    id_ex_register/EX2_alu_result[45]_i_10_n_0
+    SLICE_X39Y84                                                      f  id_ex_register/EX2_alu_result[45]_i_5/I3
+    SLICE_X39Y84         LUT6 (Prop_lut6_I3_O)        0.124    14.050 f  id_ex_register/EX2_alu_result[45]_i_5/O
+                         net (fo=1, routed)           0.433    14.483    id_ex_register/EX2_alu_result[45]_i_5_n_0
+    SLICE_X39Y84                                                      f  id_ex_register/EX2_alu_result[45]_i_3/I0
+    SLICE_X39Y84         LUT6 (Prop_lut6_I0_O)        0.124    14.607 f  id_ex_register/EX2_alu_result[45]_i_3/O
+                         net (fo=3, routed)           0.792    15.398    id_ex_register/alu/alu_dword_result[45]
+    SLICE_X41Y81                                                      f  id_ex_register/EX2_alu_zero_i_139_comp/I3
+    SLICE_X41Y81         LUT6 (Prop_lut6_I3_O)        0.124    15.522 r  id_ex_register/EX2_alu_zero_i_139_comp/O
+                         net (fo=1, routed)           0.000    15.522    id_ex_register/EX2_alu_zero_i_139_n_0
+    SLICE_X41Y81                                                      r  id_ex_register/EX2_alu_zero_reg_i_86/S[3]
+    SLICE_X41Y81         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    15.923 r  id_ex_register/EX2_alu_zero_reg_i_86/CO[3]
+                         net (fo=1, routed)           0.000    15.923    id_ex_register/EX2_alu_zero_reg_i_86_n_0
+    SLICE_X41Y82                                                      r  id_ex_register/EX2_alu_zero_reg_i_33/CI
+    SLICE_X41Y82         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    16.037 r  id_ex_register/EX2_alu_zero_reg_i_33/CO[3]
+                         net (fo=1, routed)           0.000    16.037    id_ex_register/EX2_alu_zero_reg_i_33_n_0
+    SLICE_X41Y83                                                      r  id_ex_register/EX2_alu_zero_reg_i_11/CI
+    SLICE_X41Y83         CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.157    16.194 r  id_ex_register/EX2_alu_zero_reg_i_11/CO[1]
+                         net (fo=1, routed)           0.656    16.850    id_ex_register/alu/alu_dword_zero
+    SLICE_X42Y82                                                      r  id_ex_register/EX2_alu_zero_i_1_comp/I5
+    SLICE_X42Y82         LUT6 (Prop_lut6_I5_O)        0.329    17.179 r  id_ex_register/EX2_alu_zero_i_1_comp/O
+                         net (fo=1, routed)           0.000    17.179    ex_ex2_register/alu_zero
+    SLICE_X42Y82         FDRE                                         r  ex_ex2_register/EX2_alu_zero_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=4367, unset)         1.710     6.710    ex_ex2_register/clk
+    SLICE_X42Y82         FDRE                                         r  ex_ex2_register/EX2_alu_zero_reg/C
+                         clock pessimism              0.087     6.797    
+                         clock uncertainty           -0.035     6.762    
+    SLICE_X42Y82         FDRE (Setup_fdre_C_D)        0.079     6.841    ex_ex2_register/EX2_alu_zero_reg
+  -------------------------------------------------------------------
+                         required time                          6.841    
+                         arrival time                         -17.179    
+  -------------------------------------------------------------------
+                         slack                                -10.338    
+
+
+
+

@@ -1,0 +1,146 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Nov 14 11:26:59 2026
+# Process ID         : 4108184
+# Current directory  : /home/khwl/Desktop/RV-IM100/riscof-env/saif_stubfree/RV64IM_7SP_BRAM_coremark
+# Command line       : xsim -mode tcl -source {xsim.dir/tb_ns/xsim_script.tcl}
+# Log file           : /home/khwl/Desktop/RV-IM100/riscof-env/saif_stubfree/RV64IM_7SP_BRAM_coremark/xsim.log
+# Journal file       : /home/khwl/Desktop/RV-IM100/riscof-env/saif_stubfree/RV64IM_7SP_BRAM_coremark/xsim.jou
+# Running On         : khwl-ThinkPad-X1-Carbon-Gen-13
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : Intel(R) Core(TM) Ultra 7 255H
+# CPU Frequency      : 2142.255 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33110 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 41700 MB
+# Available Virtual  : 30824 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_ns/xsim_script.tcl
+# xsim {tb_ns} -autoloadwcfg -tclbatch {cap.tcl}
+Time resolution is 1 ps
+source cap.tcl
+## proc pcv {} { global pcq; return [get_value -radix hex $pcq] }
+## set pcq ""
+## foreach sc [get_scopes /tb_saif/dut/*] {
+##   foreach o [get_objects -quiet $sc/program_counter/*] {
+##     if {[string trim [lindex [split $o /] end]] eq [string trim {Q}]} { set pcq $o; break }
+##   }
+##   if {$pcq ne ""} break
+## }
+## puts "PCOBJ {$pcq} width=64 offset=0"
+PCOBJ {/tb_saif/dut/rv64im72f_6sp/program_counter/Q} width=64 offset=0
+## if {$pcq eq ""} { puts "PCOBJ_MISSING"; quit }
+## run 70 us
+run: Time (s): cpu = 00:00:00.32 ; elapsed = 00:01:09 . Memory (MB): peak = 1454.059 ; gain = 8.004 ; free physical = 18615 ; free virtual = 29092
+## set cands [get_objects -r /tb_saif/dut/*benchmark_start*]
+## set bs ""
+## foreach c $cands { if {![string match "*_reg*" $c]} { set bs $c; break } }
+## if {$bs eq "" && [llength $cands]} { set bs [lindex $cands 0] }
+## if {$bs eq ""} { puts "NO_BENCHMARK_START"; quit }
+## add_force $bs 1 -cancel_after 100ns
+## run 30 us
+run: Time (s): cpu = 00:00:00.28 ; elapsed = 00:01:09 . Memory (MB): peak = 1582.059 ; gain = 128.000 ; free physical = 18583 ; free virtual = 29063
+## puts "TRACE t=[current_time] pc=[pcv]"
+TRACE t=100 us pc=0000000000000d00
+## set tb [lindex [get_objects -r /tb_saif/dut/tx_busy] 0]
+## if {$tb ne ""} {
+##   add_force $tb 0
+##   for {set i 0} {$i < 20} {incr i} { run 50 us; puts "TRACE t=[current_time] pc=[pcv]" }
+##   remove_forces -all; puts "FASTFWD_DONE"
+## }
+run: Time (s): cpu = 00:00:00.37 ; elapsed = 00:01:53 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18552 ; free virtual = 29037
+TRACE t=150 us pc=00000000000002b8
+run: Time (s): cpu = 00:00:00.35 ; elapsed = 00:01:54 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18579 ; free virtual = 29065
+TRACE t=200 us pc=00000000000000d0
+run: Time (s): cpu = 00:00:00.41 ; elapsed = 00:01:55 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18587 ; free virtual = 29073
+TRACE t=250 us pc=0000000000000320
+run: Time (s): cpu = 00:00:00.33 ; elapsed = 00:01:50 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 15599 ; free virtual = 26394
+TRACE t=300 us pc=0000000000001924
+run: Time (s): cpu = 00:00:00.38 ; elapsed = 00:01:59 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18265 ; free virtual = 29068
+TRACE t=350 us pc=0000000000002c54
+run: Time (s): cpu = 00:00:00.47 ; elapsed = 00:02:02 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18288 ; free virtual = 29105
+TRACE t=400 us pc=0000000000002cb4
+run: Time (s): cpu = 00:00:00.34 ; elapsed = 00:02:00 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18289 ; free virtual = 29100
+TRACE t=450 us pc=000000000000071c
+run: Time (s): cpu = 00:00:00.44 ; elapsed = 00:01:58 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18277 ; free virtual = 29099
+TRACE t=500 us pc=00000000000006ec
+run: Time (s): cpu = 00:00:00.38 ; elapsed = 00:02:01 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18270 ; free virtual = 29092
+TRACE t=550 us pc=00000000000006ec
+run: Time (s): cpu = 00:00:00.41 ; elapsed = 00:02:00 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18223 ; free virtual = 29072
+TRACE t=600 us pc=0000000000000720
+run: Time (s): cpu = 00:00:00.4 ; elapsed = 00:01:54 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 18097 ; free virtual = 28987
+TRACE t=650 us pc=00000000000007d8
+run: Time (s): cpu = 00:00:00.37 ; elapsed = 00:01:51 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17822 ; free virtual = 28945
+TRACE t=700 us pc=0000000000000720
+run: Time (s): cpu = 00:00:00.39 ; elapsed = 00:01:54 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17790 ; free virtual = 28945
+TRACE t=750 us pc=0000000000000720
+run: Time (s): cpu = 00:00:00.38 ; elapsed = 00:01:55 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17745 ; free virtual = 28946
+TRACE t=800 us pc=0000000000000700
+run: Time (s): cpu = 00:00:00.39 ; elapsed = 00:01:54 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17696 ; free virtual = 28968
+TRACE t=850 us pc=0000000000000704
+run: Time (s): cpu = 00:00:00.37 ; elapsed = 00:01:55 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17611 ; free virtual = 28959
+TRACE t=900 us pc=00000000000006ec
+run: Time (s): cpu = 00:00:00.38 ; elapsed = 00:01:53 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17587 ; free virtual = 29020
+TRACE t=950 us pc=00000000000006ec
+run: Time (s): cpu = 00:00:00.39 ; elapsed = 00:01:55 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17525 ; free virtual = 28992
+TRACE t=1 ms pc=0000000000000798
+run: Time (s): cpu = 00:00:00.38 ; elapsed = 00:01:56 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17497 ; free virtual = 28969
+TRACE t=1050 us pc=000000000000071c
+run: Time (s): cpu = 00:00:00.43 ; elapsed = 00:01:56 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17377 ; free virtual = 28904
+TRACE t=1100 us pc=000000000000071c
+FASTFWD_DONE
+## run 50 us
+run: Time (s): cpu = 00:00:00.39 ; elapsed = 00:01:55 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17348 ; free virtual = 28949
+## puts "TRACE t=[current_time] pc=[pcv]"
+TRACE t=1150 us pc=00000000000007d8
+## run 50 us
+run: Time (s): cpu = 00:00:00.38 ; elapsed = 00:01:54 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17358 ; free virtual = 28984
+## set steps [expr {100 / 10}]
+## for {set try 0} {$try < 6} {incr try} {
+##     set u0 [get_value -radix dec /tb_saif/uart_chars]
+##     open_saif kernel.saif
+##     log_saif [get_objects -r /tb_saif/dut/*]
+##     for {set s 0} {$s < $steps} {incr s} {
+##         puts "PC t=[current_time] pc=[pcv]"
+##         run 10 us
+##     }
+##     puts "PC t=[current_time] pc=[pcv]"
+##     close_saif
+##     set du [expr {[get_value -radix dec /tb_saif/uart_chars] - $u0}]
+##     puts "WINDOW try=$try uart_delta=$du len=100us"
+##     if {$du <= 1} { puts "WINDOW_ACCEPTED uart_delta=$du"; break }
+##     if {$try == 5} { puts "WINDOW_BEST_EFFORT uart_delta=$du" }
+## }
+get_objects: Time (s): cpu = 00:01:53 ; elapsed = 00:01:52 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17302 ; free virtual = 29002
+PC t=1200 us pc=00000000000007dc
+run: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:25 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17262 ; free virtual = 28977
+PC t=1210 us pc=00000000000006ec
+run: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:24 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17247 ; free virtual = 28974
+PC t=1220 us pc=0000000000000810
+run: Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:26 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17239 ; free virtual = 28957
+PC t=1230 us pc=0000000000000714
+run: Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:25 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17267 ; free virtual = 28979
+PC t=1240 us pc=0000000000000704
+run: Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:24 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17318 ; free virtual = 28998
+PC t=1250 us pc=00000000000007dc
+run: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:25 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17252 ; free virtual = 28960
+PC t=1260 us pc=00000000000006f0
+run: Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:25 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17260 ; free virtual = 28961
+PC t=1270 us pc=0000000000000720
+run: Time (s): cpu = 00:00:00.16 ; elapsed = 00:00:25 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17224 ; free virtual = 28947
+PC t=1280 us pc=0000000000000714
+run: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:25 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17178 ; free virtual = 28942
+PC t=1290 us pc=00000000000006ec
+run: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:24 . Memory (MB): peak = 1582.059 ; gain = 0.000 ; free physical = 17121 ; free virtual = 28872
+PC t=1300 us pc=00000000000007e0
+WINDOW try=0 uart_delta=0 len=100us
+WINDOW_ACCEPTED uart_delta=0
+## quit
+INFO: xsimkernel Simulation Memory Usage: 486948 KB (Peak: 537108 KB), Simulation CPU Usage: 2924410 ms
+INFO: [Common 17-206] Exiting xsim at Sat Nov 14 12:17:46 2026...

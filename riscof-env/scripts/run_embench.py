@@ -30,6 +30,8 @@ def main():
     ap.add_argument("--variants", nargs="*")
     ap.add_argument("--max-cycles", type=int, default=400_000_000)
     ap.add_argument("--csv", default=os.path.join(ENV, "logs", "embench.csv"))
+    ap.add_argument("--bench-root", default=os.path.join(ENV, "build", "embench"),
+                    help="image root, <root>/<isa>/<bench>.hex (R2: build/embench_12k for the 12 KB-stack three)")
     args = ap.parse_args()
 
     vs = all_variants()
@@ -41,7 +43,7 @@ def main():
     rows = []
     for v in vs:
         isa = "rv%d%s" % (v["xlen"], v["ext"].lower())
-        bdir = os.path.join(ENV, "build", "embench", isa)
+        bdir = os.path.join(args.bench_root, isa)
         exe = os.path.join(ENV, "build", v["name"], "Vsim_top")
         if not os.path.isdir(bdir) or not os.path.isfile(exe):
             print("!! %s: missing build or simulator" % v["name"]); continue

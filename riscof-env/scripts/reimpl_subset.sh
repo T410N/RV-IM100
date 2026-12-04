@@ -2,7 +2,7 @@
 # Re-implement only the named configs, from CONFIGURATIONS_perbench.csv.
 set -uo pipefail
 ENV_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; ROOT="$ENV_DIR/.."
-OUT="$ENV_DIR/logs/final_impl"; mkdir -p "$OUT"
+OUT="${OUT:-$ENV_DIR/logs/final_impl}"; mkdir -p "$OUT"   # OUT=<dir> to keep R1 logs intact
 source /tools/Xilinx/2025.2/Vivado/settings64.sh
 for tag in "$@"; do
   v="${tag%_*}"; b="${tag##*_}"

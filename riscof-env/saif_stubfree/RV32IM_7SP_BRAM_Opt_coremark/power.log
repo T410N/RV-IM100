@@ -1,0 +1,67 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Nov 14 16:40:34 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source power.tcl -notrace
+INFO: [Device 21-403] Loading part xc7a200tsbg484-1
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 1788.262 ; gain = 0.000 ; free physical = 18494 ; free virtual = 28735
+INFO: [Netlist 29-17] Analyzing 221 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 1869.012 ; gain = 0.000 ; free physical = 18380 ; free virtual = 28621
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Constraints 18-5170] The checkpoint was created with non-default parameter values which do not match the current Vivado settings.  Mismatching parameters are:
+  general.maxThreads
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2449.676 ; gain = 0.000 ; free physical = 17863 ; free virtual = 28104
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2449.676 ; gain = 0.000 ; free physical = 17863 ; free virtual = 28104
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2449.676 ; gain = 0.000 ; free physical = 17863 ; free virtual = 28104
+Read placeStorage: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.1 . Memory (MB): peak = 2449.676 ; gain = 0.000 ; free physical = 17863 ; free virtual = 28104
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2449.676 ; gain = 0.000 ; free physical = 17863 ; free virtual = 28104
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.19 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2449.676 ; gain = 0.000 ; free physical = 17859 ; free virtual = 28100
+Read Physdb Files: Time (s): cpu = 00:00:00.31 ; elapsed = 00:00:00.18 . Memory (MB): peak = 2449.676 ; gain = 0.000 ; free physical = 17859 ; free virtual = 28100
+Restored from archive | CPU: 0.370000 secs | Memory: 5.722237 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.35 ; elapsed = 00:00:00.22 . Memory (MB): peak = 2449.676 ; gain = 6.938 ; free physical = 17859 ; free virtual = 28100
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2449.676 ; gain = 0.000 ; free physical = 17859 ; free virtual = 28100
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 14 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+open_run: Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2449.711 ; gain = 815.426 ; free physical = 17859 ; free virtual = 28100
+Command: report_power -file power_vectorless.rpt
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+12 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+INFO: [Power 33-167] Parsing SAIF file /home/khwl/Desktop/RV-IM100/riscof-env/saif_stubfree/RV32IM_7SP_BRAM_Opt_coremark/kernel.saif
+WARNING: [Power 33-330] Read_saif is trying to annotate activities on clock net and this will be ignored. Users shall manually specify clock net frequency using sdc timing constraints(e.g. create_clock)
+INFO: [Power 33-177] SAIF annotation done from file /home/khwl/Desktop/RV-IM100/riscof-env/saif_stubfree/RV32IM_7SP_BRAM_Opt_coremark/kernel.saif
+INFO: [Power 33-26] Design nets matched = 4806 of 6095
+Command: report_power -file power_saif.rpt
+79% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+15 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+Command: report_power -hier all -file power_saif_hier.rpt
+79% of nets annotated
+Doing probabilistic computation for the remaining nets
+
+15 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+SAIF_POWER_OK
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 14 16:40:56 2026...

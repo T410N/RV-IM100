@@ -1,0 +1,38 @@
+# R2 stub-free Embench board runs: RV32IM_7SP_BRAM (5 benchmarks, one bitstream each)
+# Paste every benchmark's UART output below the paste line, in any order. Each output carries its
+# own "EMBENCH <bench> cycles=... instret=..." line, which the parser matches against the sim line here.
+#
+# [crc32]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_7SP_BRAM/RV32IM_7SP_BRAM_embench_crc32.bit
+#   bitstream sha256: c163687abffb5ebbe02e9777302bd8736f0f15671cf3fbf554acf92fe0964223
+#   build clock: 72 MHz
+#   sim (must match exactly): EMBENCH crc32 cycles=6801603 instret=4183391
+#   (corrected 2026-11-22: was cycles=6801433 instret=4183221, taken from build/embench, not this bitstream's image; reference riscof-env/logs/r2_embench_fpga_sim/embench_fpga_sim_r2.csv)
+# [matmult-int]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_7SP_BRAM/RV32IM_7SP_BRAM_embench_matmult-int.bit
+#   bitstream sha256: 4c49f9fd62ff7c07ce91f899bdb814e02a2df9642643f72a976cd956feef2f6f
+#   build clock: 72 MHz
+#   sim (must match exactly): EMBENCH matmult-int cycles=5385429 instret=3016415
+# [md5sum]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_7SP_BRAM/RV32IM_7SP_BRAM_embench_md5sum.bit
+#   bitstream sha256: e42536f0810e7d884d3aa5d423b9edd61e7c9502ed62f1bad3d49290e67f6004
+#   build clock: 72 MHz
+#   sim (must match exactly): EMBENCH md5sum cycles=4195839 instret=2514844
+# [nettle-aes]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_7SP_BRAM/RV32IM_7SP_BRAM_embench_nettle-aes.bit
+#   bitstream sha256: 82b5ad3a508a03399e6becac5ed5902ae94018d6057540b8129c88a5dedea8e0
+#   build clock: 72 MHz
+#   sim (must match exactly): EMBENCH nettle-aes cycles=5372071 instret=4471501
+# [statemate]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_7SP_BRAM/RV32IM_7SP_BRAM_embench_statemate.bit
+#   bitstream sha256: 49ce7728cf6a522b6ac7783cb49405b3c152e895b7aba78cc5e34813f59008c2
+#   build clock: 72 MHz
+#   sim (must match exactly): EMBENCH statemate cycles=5234834 instret=3313389
+# ---- paste the raw UART output below this line (do not edit above) ----
+EMBENCH crc32 cycles=6801603 instret=4183391 verify=OK
+EMBENCH matmult-int cycles=5385429 instret=3016415 verify=OK
+EMBENCH md5sum cycles=4195839 instret=2514844 verify=OK
+EMBENCH nettle-aes cycles=5372071 instret=4471501 verify=OK
+EMBENCH statemate cycles=5234834 instret=3313389 verify=OK
+
+

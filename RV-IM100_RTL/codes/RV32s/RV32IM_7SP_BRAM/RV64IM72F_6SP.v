@@ -438,7 +438,7 @@ module RV32IM72F7SP #(
         .address(data_memory_address),
         .write_data(data_memory_write_data),
         .write_mask(write_mask),
-        .rom_read_data(rom_read_data_safe),
+        .rom_read_data(rom_read_data),
 
         .write_done(write_done),
         .read_data(data_memory_read_data)

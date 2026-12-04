@@ -16,7 +16,10 @@
 set -u
 ENV_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 EMB="${EMBENCH_SRC:-/home/khwl/embench-iot}"
-OUT="$ENV_DIR/build/embench"
+# Overrides (R1 T5 / R2: the 12 KB-stack rebuild of huffbench, slre, wikisort):
+#   EMBENCH_OUT=build/embench_12k EMBENCH_LD=../revision_0922/T5/link_12KBstack.ld
+#   EMBENCH_ONLY="huffbench slre wikisort"
+OUT="${EMBENCH_OUT:-$ENV_DIR/build/embench}"
 PATH=/opt/riscv/bin:$PATH
 PREFIX=riscv64-unknown-elf-
 
@@ -28,6 +31,7 @@ for isa in rv32i rv32im rv64i rv64im; do
   ok=0; fail=0; failed=""
   for d in "$EMB"/src/*/; do
     b=$(basename "$d")
+    [ -n "${EMBENCH_ONLY:-}" ] && [[ " $EMBENCH_ONLY " != *" $b "* ]] && continue
     elf="$OUT/$isa/$b.elf"
     log="$OUT/$isa/$b.log"
     if ${PREFIX}gcc -march=${isa}_zicsr -mabi=${ABI[$isa]} -Os -static -mcmodel=medany -std=gnu11 \
@@ -35,7 +39,7 @@ for isa in rv32i rv32im rv64i rv64im; do
          -ffunction-sections -fdata-sections -Wl,--gc-sections \
          -I"$ENV_DIR/embench-env" -I"$EMB/support" -I"$d" \
          -DCPU_MHZ=1 -DWARMUP_HEAT=1 -DGLOBAL_SCALE_FACTOR=1 \
-         -T "$ENV_DIR/embench-env/link.ld" \
+         -T "${EMBENCH_LD:-$ENV_DIR/embench-env/link.ld}" \
          "$ENV_DIR/embench-env/crt_embench.S" "$ENV_DIR/embench-env/boardsupport.c" \
          "$EMB/support/main.c" "$EMB/support/beebsc.c" "$d"/*.c \
          -lm -o "$elf" > "$log" 2>&1

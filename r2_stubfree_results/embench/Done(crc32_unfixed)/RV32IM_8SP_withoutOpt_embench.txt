@@ -1,0 +1,38 @@
+# R2 stub-free Embench board runs: RV32IM_8SP_withoutOpt (5 benchmarks, one bitstream each)
+# Paste every benchmark's UART output below the paste line, in any order. Each output carries its
+# own "EMBENCH <bench> cycles=... instret=..." line, which the parser matches against the sim line here.
+#
+# [crc32]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP_withoutOpt/RV32IM_8SP_withoutOpt_embench_crc32.bit
+#   bitstream sha256: c939452c735805c2d66ef8c756899a8a51eae56de2ecf06affc2394cee2c9499
+#   build clock: 112.821 MHz
+#   sim (must match exactly): EMBENCH crc32 cycles=8892785 instret=4183391
+#   (corrected 2026-11-22: was cycles=8892445 instret=4183221, taken from build/embench, not this bitstream's image; reference riscof-env/logs/r2_embench_fpga_sim/embench_fpga_sim_r2.csv)
+# [matmult-int]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP_withoutOpt/RV32IM_8SP_withoutOpt_embench_matmult-int.bit
+#   bitstream sha256: 720c0a734cf74ad8bac98fc354c6be4b2f87babfc8a5560e06028417928a6de6
+#   build clock: 112.821 MHz
+#   sim (must match exactly): EMBENCH matmult-int cycles=5767444 instret=3016415
+# [md5sum]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP_withoutOpt/RV32IM_8SP_withoutOpt_embench_md5sum.bit
+#   bitstream sha256: 16ad11a705a778fa29e310624ade0ea9fb5809e098899219af00ae582c2b757c
+#   build clock: 112.821 MHz
+#   sim (must match exactly): EMBENCH md5sum cycles=5089164 instret=2514844
+# [nettle-aes]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP_withoutOpt/RV32IM_8SP_withoutOpt_embench_nettle-aes.bit
+#   bitstream sha256: f6b259bb92a5608b40071cf7bf0c1689f061e4e9df9fe2983c8646fd20f9d3a2
+#   build clock: 112.821 MHz
+#   sim (must match exactly): EMBENCH nettle-aes cycles=6100695 instret=4471501
+# [statemate]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP_withoutOpt/RV32IM_8SP_withoutOpt_embench_statemate.bit
+#   bitstream sha256: e16b06ae238b59ee9d02513c769de447ea3736b6d51429c308b505b728bf8d33
+#   build clock: 112.821 MHz
+#   sim (must match exactly): EMBENCH statemate cycles=6979764 instret=3313389
+# ---- paste the raw UART output below this line (do not edit above) ----
+EMBENCH crc32 cycles=8892785 instret=4183391 verify=OK
+EMBENCH matmult-int cycles=5767444 instret=3016415 verify=OK
+EMBENCH md5sum cycles=5089164 instret=2514844 verify=OK
+EMBENCH nettle-aes cycles=6100695 instret=4471501 verify=OK
+EMBENCH statemate cycles=6979764 instret=3313389 verify=OK
+
+
