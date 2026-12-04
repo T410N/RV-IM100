@@ -1,0 +1,48 @@
+diff --git a/riscv-test-suite/env/arch_test.h b/riscv-test-suite/env/arch_test.h
+index 96eb3b92..9fcfd1a3 100644
+--- a/riscv-test-suite/env/arch_test.h
++++ b/riscv-test-suite/env/arch_test.h
+@@ -53,6 +53,16 @@
+     .align UNROLLSZ;\
+     .option pop;
+ 
++    /* local (RV-IM100): binutils 2.46 rejects `la x0,val`; this is the auipc/addi pair it expands to */
++    #define LA_X0(val)\
++    .option push;\
++    .option norvc;\
++    .align UNROLLSZ;\
++    6:  auipc x0,%pcrel_hi(val);\
++        addi x0,x0,%pcrel_lo(6b);\
++    .align UNROLLSZ;\
++    .option pop;
++
+ #else
+     #define LI(reg,val);\
+         .option push;\
+@@ -65,6 +75,14 @@
+         .option norvc;\
+         la reg,val;\
+         .option pop;
++
++    /* local (RV-IM100): binutils 2.46 rejects `la x0,val`; this is the auipc/addi pair it expands to */
++    #define LA_X0(val);\
++        .option push;\
++        .option norvc;\
++    6:  auipc x0,%pcrel_hi(val);\
++        addi x0,x0,%pcrel_lo(6b);\
++        .option pop;
+ #endif
+ #if XLEN==64
+   #define SREG sd
+@@ -704,7 +722,11 @@ rvtest_data_end:
+ 
+ #define TEST_JALR_OP(tempreg, rd, rs1, imm, swreg, offset,adj) \
+ 5:                                            ;\
++    .ifc rd,x0                                ;\
++    LA_X0(5b)                                 ;\
++    .else                                     ;\
+     LA(rd,5b                                 ) ;\
++    .endif                                    ;\
+     .if adj & 1 == 1                          ;\
+     LA(rs1, 3f-imm+adj-1  )                    ;\
+     jalr rd, imm+1(rs1)                      ;\

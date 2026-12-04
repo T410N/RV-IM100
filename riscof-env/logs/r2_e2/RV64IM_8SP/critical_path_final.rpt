@@ -1,0 +1,190 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Nov 12 16:55:15 2026
+| Host         : khwl-ThinkPad-X1-Carbon-Gen-13 running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 1 -input_pins -file /home/khwl/Desktop/RV-IM100/riscof-env/logs/r2_e2/RV64IM_8SP/critical_path_final.rpt
+| Design       : RV64IM72F8SP_CORE
+| Device       : 7a200t-sbg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Physopt postRoute
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -4.578ns  (required time - arrival time)
+  Source:                 alu_inst/multiplier_dword/prod_low[19]_i_10_psdsp/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Destination:            alu_inst/multiplier_dword/prod_high_reg[61]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@2.500ns period=5.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            5.000ns  (clk rise@5.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.500ns  (logic 6.709ns (70.622%)  route 2.791ns (29.377%))
+  Logic Levels:           33  (CARRY4=29 LUT1=1 LUT2=1 LUT3=2)
+  Clock Path Skew:        -0.124ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.814ns = ( 6.814 - 5.000 ) 
+    Source Clock Delay      (SCD):    2.025ns
+    Clock Pessimism Removal (CPR):    0.087ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=4934, unset)         2.025     2.025    alu_inst/multiplier_dword/clk
+    SLICE_X7Y53          FDRE                                         r  alu_inst/multiplier_dword/prod_low[19]_i_10_psdsp/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y53          FDRE (Prop_fdre_C_Q)         0.456     2.481 r  alu_inst/multiplier_dword/prod_low[19]_i_10_psdsp/Q
+                         net (fo=2, routed)           0.492     2.973    alu_inst/multiplier_dword/mult_ALBL__2_n_105
+    SLICE_X7Y53                                                       r  alu_inst/multiplier_dword/prod_low[19]_i_10/I0
+    SLICE_X7Y53          LUT2 (Prop_lut2_I0_O)        0.124     3.097 r  alu_inst/multiplier_dword/prod_low[19]_i_10/O
+                         net (fo=1, routed)           0.190     3.286    alu_inst/multiplier_dword/prod_low[19]_i_10_n_0
+    SLICE_X6Y53                                                       r  alu_inst/multiplier_dword/prod_low_reg[19]_i_3/DI[1]
+    SLICE_X6Y53          CARRY4 (Prop_carry4_DI[1]_CO[3])
+                                                      0.520     3.806 r  alu_inst/multiplier_dword/prod_low_reg[19]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.806    alu_inst/multiplier_dword/prod_low_reg[19]_i_3_n_0
+    SLICE_X6Y54                                                       r  alu_inst/multiplier_dword/prod_low_reg[23]_i_3/CI
+    SLICE_X6Y54          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     3.923 r  alu_inst/multiplier_dword/prod_low_reg[23]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     3.923    alu_inst/multiplier_dword/prod_low_reg[23]_i_3_n_0
+    SLICE_X6Y55                                                       r  alu_inst/multiplier_dword/prod_low_reg[27]_i_3/CI
+    SLICE_X6Y55          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.040 r  alu_inst/multiplier_dword/prod_low_reg[27]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     4.040    alu_inst/multiplier_dword/prod_low_reg[27]_i_3_n_0
+    SLICE_X6Y56                                                       r  alu_inst/multiplier_dword/prod_low_reg[31]_i_3/CI
+    SLICE_X6Y56          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.157 r  alu_inst/multiplier_dword/prod_low_reg[31]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     4.157    alu_inst/multiplier_dword/prod_low_reg[31]_i_3_n_0
+    SLICE_X6Y57                                                       r  alu_inst/multiplier_dword/prod_low_reg[39]_i_16/CI
+    SLICE_X6Y57          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.274 r  alu_inst/multiplier_dword/prod_low_reg[39]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     4.274    alu_inst/multiplier_dword/prod_low_reg[39]_i_16_n_0
+    SLICE_X6Y58                                                       r  alu_inst/multiplier_dword/prod_low_reg[43]_i_16/CI
+    SLICE_X6Y58          CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.391 r  alu_inst/multiplier_dword/prod_low_reg[43]_i_16/CO[3]
+                         net (fo=1, routed)           0.000     4.391    alu_inst/multiplier_dword/prod_low_reg[43]_i_16_n_0
+    SLICE_X6Y59                                                       r  alu_inst/multiplier_dword/prod_low_reg[47]_i_16/CI
+    SLICE_X6Y59          CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     4.706 r  alu_inst/multiplier_dword/prod_low_reg[47]_i_16/O[3]
+                         net (fo=3, routed)           0.321     5.027    alu_inst/multiplier_dword/prod_ALBL_s2_reg[43]
+    SLICE_X7Y60                                                       r  alu_inst/multiplier_dword/prod_low[47]_i_11/I2
+    SLICE_X7Y60          LUT3 (Prop_lut3_I2_O)        0.307     5.334 r  alu_inst/multiplier_dword/prod_low[47]_i_11/O
+                         net (fo=1, routed)           0.731     6.065    alu_inst/multiplier_dword/prod_low[47]_i_11_n_0
+    SLICE_X9Y61                                                       r  alu_inst/multiplier_dword/prod_low_reg[47]_i_3/DI[0]
+    SLICE_X9Y61          CARRY4 (Prop_carry4_DI[0]_CO[3])
+                                                      0.526     6.591 r  alu_inst/multiplier_dword/prod_low_reg[47]_i_3/CO[3]
+                         net (fo=1, routed)           0.000     6.591    alu_inst/multiplier_dword/prod_low_reg[47]_i_3_n_0
+    SLICE_X9Y62                                                       r  alu_inst/multiplier_dword/prod_low_reg[51]_i_3/CI
+    SLICE_X9Y62          CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334     6.925 f  alu_inst/multiplier_dword/prod_low_reg[51]_i_3/O[1]
+                         net (fo=2, routed)           0.742     7.667    alu_inst/multiplier_dword/in[49]
+    SLICE_X11Y62                                                      f  alu_inst/multiplier_dword/prod_low[51]_i_6/I0
+    SLICE_X11Y62         LUT1 (Prop_lut1_I0_O)        0.303     7.970 r  alu_inst/multiplier_dword/prod_low[51]_i_6/O
+                         net (fo=1, routed)           0.000     7.970    alu_inst/multiplier_dword/prod_low[51]_i_6_n_0
+    SLICE_X11Y62                                                      r  alu_inst/multiplier_dword/prod_low_reg[51]_i_2/S[1]
+    SLICE_X11Y62         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550     8.520 r  alu_inst/multiplier_dword/prod_low_reg[51]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.520    alu_inst/multiplier_dword/prod_low_reg[51]_i_2_n_0
+    SLICE_X11Y63                                                      r  alu_inst/multiplier_dword/prod_low_reg[55]_i_2/CI
+    SLICE_X11Y63         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.634 r  alu_inst/multiplier_dword/prod_low_reg[55]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.634    alu_inst/multiplier_dword/prod_low_reg[55]_i_2_n_0
+    SLICE_X11Y64                                                      r  alu_inst/multiplier_dword/prod_low_reg[59]_i_2/CI
+    SLICE_X11Y64         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.748 r  alu_inst/multiplier_dword/prod_low_reg[59]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.748    alu_inst/multiplier_dword/prod_low_reg[59]_i_2_n_0
+    SLICE_X11Y65                                                      r  alu_inst/multiplier_dword/prod_low_reg[63]_i_2/CI
+    SLICE_X11Y65         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.862 r  alu_inst/multiplier_dword/prod_low_reg[63]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.862    alu_inst/multiplier_dword/prod_low_reg[63]_i_2_n_0
+    SLICE_X11Y66                                                      r  alu_inst/multiplier_dword/prod_high_reg[3]_i_2/CI
+    SLICE_X11Y66         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     8.976 r  alu_inst/multiplier_dword/prod_high_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.976    alu_inst/multiplier_dword/prod_high_reg[3]_i_2_n_0
+    SLICE_X11Y67                                                      r  alu_inst/multiplier_dword/prod_high_reg[7]_i_2/CI
+    SLICE_X11Y67         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.090 r  alu_inst/multiplier_dword/prod_high_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.090    alu_inst/multiplier_dword/prod_high_reg[7]_i_2_n_0
+    SLICE_X11Y68                                                      r  alu_inst/multiplier_dword/prod_high_reg[11]_i_2/CI
+    SLICE_X11Y68         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.204 r  alu_inst/multiplier_dword/prod_high_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.204    alu_inst/multiplier_dword/prod_high_reg[11]_i_2_n_0
+    SLICE_X11Y69                                                      r  alu_inst/multiplier_dword/prod_high_reg[15]_i_2/CI
+    SLICE_X11Y69         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.318 r  alu_inst/multiplier_dword/prod_high_reg[15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.318    alu_inst/multiplier_dword/prod_high_reg[15]_i_2_n_0
+    SLICE_X11Y70                                                      r  alu_inst/multiplier_dword/prod_high_reg[19]_i_2/CI
+    SLICE_X11Y70         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.432 r  alu_inst/multiplier_dword/prod_high_reg[19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.432    alu_inst/multiplier_dword/prod_high_reg[19]_i_2_n_0
+    SLICE_X11Y71                                                      r  alu_inst/multiplier_dword/prod_high_reg[23]_i_2/CI
+    SLICE_X11Y71         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.546 r  alu_inst/multiplier_dword/prod_high_reg[23]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.546    alu_inst/multiplier_dword/prod_high_reg[23]_i_2_n_0
+    SLICE_X11Y72                                                      r  alu_inst/multiplier_dword/prod_high_reg[27]_i_2/CI
+    SLICE_X11Y72         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.660 r  alu_inst/multiplier_dword/prod_high_reg[27]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.660    alu_inst/multiplier_dword/prod_high_reg[27]_i_2_n_0
+    SLICE_X11Y73                                                      r  alu_inst/multiplier_dword/prod_high_reg[31]_i_2/CI
+    SLICE_X11Y73         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.774 r  alu_inst/multiplier_dword/prod_high_reg[31]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     9.774    alu_inst/multiplier_dword/prod_high_reg[31]_i_2_n_0
+    SLICE_X11Y74                                                      r  alu_inst/multiplier_dword/prod_high_reg[35]_i_2/CI
+    SLICE_X11Y74         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.888 r  alu_inst/multiplier_dword/prod_high_reg[35]_i_2/CO[3]
+                         net (fo=1, routed)           0.009     9.897    alu_inst/multiplier_dword/prod_high_reg[35]_i_2_n_0
+    SLICE_X11Y75                                                      r  alu_inst/multiplier_dword/prod_high_reg[39]_i_2/CI
+    SLICE_X11Y75         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.011 r  alu_inst/multiplier_dword/prod_high_reg[39]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.011    alu_inst/multiplier_dword/prod_high_reg[39]_i_2_n_0
+    SLICE_X11Y76                                                      r  alu_inst/multiplier_dword/prod_high_reg[43]_i_2/CI
+    SLICE_X11Y76         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.125 r  alu_inst/multiplier_dword/prod_high_reg[43]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.125    alu_inst/multiplier_dword/prod_high_reg[43]_i_2_n_0
+    SLICE_X11Y77                                                      r  alu_inst/multiplier_dword/prod_high_reg[47]_i_2/CI
+    SLICE_X11Y77         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.239 r  alu_inst/multiplier_dword/prod_high_reg[47]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.239    alu_inst/multiplier_dword/prod_high_reg[47]_i_2_n_0
+    SLICE_X11Y78                                                      r  alu_inst/multiplier_dword/prod_high_reg[51]_i_2/CI
+    SLICE_X11Y78         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.353 r  alu_inst/multiplier_dword/prod_high_reg[51]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.353    alu_inst/multiplier_dword/prod_high_reg[51]_i_2_n_0
+    SLICE_X11Y79                                                      r  alu_inst/multiplier_dword/prod_high_reg[55]_i_2/CI
+    SLICE_X11Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.467 r  alu_inst/multiplier_dword/prod_high_reg[55]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.467    alu_inst/multiplier_dword/prod_high_reg[55]_i_2_n_0
+    SLICE_X11Y80                                                      r  alu_inst/multiplier_dword/prod_high_reg[59]_i_2/CI
+    SLICE_X11Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    10.581 r  alu_inst/multiplier_dword/prod_high_reg[59]_i_2/CO[3]
+                         net (fo=1, routed)           0.000    10.581    alu_inst/multiplier_dword/prod_high_reg[59]_i_2_n_0
+    SLICE_X11Y81                                                      r  alu_inst/multiplier_dword/prod_high_reg[63]_i_3/CI
+    SLICE_X11Y81         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    10.915 r  alu_inst/multiplier_dword/prod_high_reg[63]_i_3/O[1]
+                         net (fo=1, routed)           0.307    11.222    alu_inst/multiplier_dword/prod_corrected0[125]
+    SLICE_X10Y82                                                      r  alu_inst/multiplier_dword/prod_high[61]_i_1/I0
+    SLICE_X10Y82         LUT3 (Prop_lut3_I0_O)        0.303    11.525 r  alu_inst/multiplier_dword/prod_high[61]_i_1/O
+                         net (fo=1, routed)           0.000    11.525    alu_inst/multiplier_dword/prod_high[61]_i_1_n_0
+    SLICE_X10Y82         FDCE                                         r  alu_inst/multiplier_dword/prod_high_reg[61]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        5.000     5.000 r  
+                                                      0.000     5.000 r  clk (IN)
+                         net (fo=4934, unset)         1.814     6.814    alu_inst/multiplier_dword/clk
+    SLICE_X10Y82         FDCE                                         r  alu_inst/multiplier_dword/prod_high_reg[61]/C
+                         clock pessimism              0.087     6.901    
+                         clock uncertainty           -0.035     6.866    
+    SLICE_X10Y82         FDCE (Setup_fdce_C_D)        0.081     6.947    alu_inst/multiplier_dword/prod_high_reg[61]
+  -------------------------------------------------------------------
+                         required time                          6.947    
+                         arrival time                         -11.525    
+  -------------------------------------------------------------------
+                         slack                                 -4.578    
+
+
+
+

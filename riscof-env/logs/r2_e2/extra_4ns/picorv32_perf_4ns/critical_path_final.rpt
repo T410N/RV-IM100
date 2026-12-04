@@ -1,0 +1,87 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Thu Nov 12 17:17:19 2026
+| Host         : khwl-ThinkPad-X1-Carbon-Gen-13 running 64-bit Ubuntu 24.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 1 -input_pins -file /home/khwl/Desktop/RV-IM100/riscof-env/logs/r2_e2/picorv32_perf_4ns/critical_path_final.rpt
+| Design       : picorv32_top
+| Device       : 7a200t-sbg484
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Physopt postRoute
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.759ns  (required time - arrival time)
+  Source:                 u_picorv32/reg_op1_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Destination:            u_picorv32/reg_op1_reg[16]_replica/D
+                            (rising edge-triggered cell FDRE clocked by coreclk  {rise@0.000ns fall@2.000ns period=4.000ns})
+  Path Group:             coreclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            4.000ns  (coreclk rise@4.000ns - coreclk rise@0.000ns)
+  Data Path Delay:        4.692ns  (logic 2.047ns (43.626%)  route 2.645ns (56.374%))
+  Logic Levels:           7  (CARRY4=4 LUT2=1 LUT3=1 LUT6=1)
+  Clock Path Skew:        -0.015ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.643ns = ( 5.643 - 4.000 ) 
+    Source Clock Delay      (SCD):    1.752ns
+    Clock Pessimism Removal (CPR):    0.094ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock coreclk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=1213, unset)         1.752     1.752    u_picorv32/clk
+    SLICE_X22Y126        FDRE                                         r  u_picorv32/reg_op1_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X22Y126        FDRE (Prop_fdre_C_Q)         0.518     2.270 r  u_picorv32/reg_op1_reg[5]/Q
+                         net (fo=21, routed)          0.933     3.203    u_picorv32/pcpi_rs1[5]
+    SLICE_X36Y127                                                     r  u_picorv32/reg_op1[7]_i_8/I0
+    SLICE_X36Y127        LUT2 (Prop_lut2_I0_O)        0.124     3.327 r  u_picorv32/reg_op1[7]_i_8/O
+                         net (fo=1, routed)           0.000     3.327    u_picorv32/reg_op1[7]_i_8_n_0
+    SLICE_X36Y127                                                     r  u_picorv32/reg_op1_reg[7]_i_4/S[1]
+    SLICE_X36Y127        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     3.860 r  u_picorv32/reg_op1_reg[7]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     3.860    u_picorv32/reg_op1_reg[7]_i_4_n_0
+    SLICE_X36Y128                                                     r  u_picorv32/reg_op1_reg[11]_i_4/CI
+    SLICE_X36Y128        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     3.977 r  u_picorv32/reg_op1_reg[11]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     3.977    u_picorv32/reg_op1_reg[11]_i_4_n_0
+    SLICE_X36Y129                                                     r  u_picorv32/reg_op1_reg[15]_i_4/CI
+    SLICE_X36Y129        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.094 r  u_picorv32/reg_op1_reg[15]_i_4/CO[3]
+                         net (fo=1, routed)           0.000     4.094    u_picorv32/reg_op1_reg[15]_i_4_n_0
+    SLICE_X36Y130                                                     r  u_picorv32/reg_op1_reg[19]_i_4/CI
+    SLICE_X36Y130        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.219     4.313 r  u_picorv32/reg_op1_reg[19]_i_4/O[0]
+                         net (fo=1, routed)           0.790     5.103    u_picorv32/data2[16]
+    SLICE_X23Y129                                                     r  u_picorv32/reg_op1[16]_i_2/I2
+    SLICE_X23Y129        LUT3 (Prop_lut3_I2_O)        0.295     5.398 r  u_picorv32/reg_op1[16]_i_2/O
+                         net (fo=1, routed)           0.590     5.988    u_picorv32/reg_op1[16]_i_2_n_0
+    SLICE_X22Y130                                                     r  u_picorv32/reg_op1[16]_i_1/I5
+    SLICE_X22Y130        LUT6 (Prop_lut6_I5_O)        0.124     6.112 r  u_picorv32/reg_op1[16]_i_1/O
+                         net (fo=2, routed)           0.332     6.444    u_picorv32/reg_op1[16]
+    SLICE_X22Y132        FDRE                                         r  u_picorv32/reg_op1_reg[16]_replica/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock coreclk rise edge)    4.000     4.000 r  
+                                                      0.000     4.000 r  clk (IN)
+                         net (fo=1213, unset)         1.643     5.643    u_picorv32/clk
+    SLICE_X22Y132        FDRE                                         r  u_picorv32/reg_op1_reg[16]_replica/C
+                         clock pessimism              0.094     5.737    
+                         clock uncertainty           -0.035     5.702    
+    SLICE_X22Y132        FDRE (Setup_fdre_C_D)       -0.016     5.686    u_picorv32/reg_op1_reg[16]_replica
+  -------------------------------------------------------------------
+                         required time                          5.686    
+                         arrival time                          -6.444    
+  -------------------------------------------------------------------
+                         slack                                 -0.759    
+
+
+
+

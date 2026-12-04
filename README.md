@@ -16,7 +16,8 @@ The design overview and block diagrams are in [`RV-IM100_RTL/README.md`](RV-IM10
 | `comparison_cores/` | PicoRV32, VexRiscv and RVCoreP: synthesis wrappers and the throughput harness |
 | `revision_0922/` | revision work, one folder per task (`T1`–`T14`) |
 | `bitstream/`, `evidence/`, `Coremark_results_image/` | bitstream manifests and board results, configuration evidence, board CoreMark captures |
-| `Research_data_*.xlsx` | the workbooks |
+| `r2_stubfree_results/` | raw UART output of the board runs behind the revised manuscript (32 SoC and 80 Embench bitstreams) |
+| `Research_data_*.xlsx` | the workbooks (`Research_data_R2_stubfree_1122.xlsx` for the revised manuscript) |
 
 Vivado build output (`.runs`, `.cache`, `.sim`, `.hw`, `.ip_user_files`, `.gen`) is not
 tracked: open a project and Vivado regenerates it from the sources. Reports and logs
@@ -27,6 +28,29 @@ rewritten to this layout. Seven one-off tools in
 to your checkout before running them. The other scripts locate the repository themselves.
 
 ## Data tag
+
+**`rv-im100-data-2026-11`** (release `v2.0.0`) marks the RTL and data behind the revised
+manuscript. Relative to `rv-im100-data-2026-09`:
+
+- RTL corrections, each made in the variant where the defect originates and inherited by its
+  descendants (`riscof-env/scripts/fix_*.py`, verified by `riscof-env/directed/`):
+  the IF/IO squash that was skipped while an M-extension instruction occupied ID (7- and
+  8-stage variants); a CSR access on the wrong path behind a redirect that could cancel the
+  redirect (from the base core on); the stall guard of the second redirect bubble in
+  IM_7SP; and the hold of an instruction-ROM load stalled in MEM (IM_7SP).
+- The hand-written trap-handler routine at ROM word 7000 is removed from every
+  `Instruction_Memory.v` (`riscof-env/scripts/fix_remove_trap_stub.py`). No benchmark
+  executes it, but it set the ROM depth, and with it the BRAM count, of some builds.
+- All 32 Dhrystone/CoreMark SoC builds and all 80 Embench bitstreams were re-implemented
+  from this RTL and re-measured on the board (`bitstream/r2_stubfree/`, `r2_stubfree_results/`).
+- AAPG programs are now compared directly with the Sail model on the identical ELF
+  (`riscof-env/directed/aapg_vs_sail.py`).
+
+Known limitations: the cores support naturally aligned loads and stores only, and misaligned
+accesses are not reliably trapped. The trap path is simple and does not fully implement the
+RISC-V trap behaviour. No reported workload performs a misaligned access or takes a trap.
+
+### Earlier data tag
 
 **`rv-im100-data-2026-09`** (2026-09-16) marks the RTL behind every reported measurement:
 SoC utilisation/timing/power, Dhrystone/CoreMark FPGA runs, Embench FPGA runs, RTL
@@ -114,8 +138,34 @@ All paths relative to `riscof-env/`. The Vivado flows source
 | RV32 Embench FPGA cross-check | `python3 scripts/t1_rv32_embench.py simref`, then `… compare` |
 | AAPG-defect trigger monitor (T6) | `scripts/build_t6_sims.sh <variants…>` (separate `build_t6/`, testbench-only) |
 | Workbook audits | `python3 scripts/soc_report_audit.py` |
+| **Revised manuscript (`v2.0.0`)** | |
+| SoC sweep at exact PLL clocks (32) | `SWEEP_TAG=r2_stubfree python3 scripts/r2_soc_sweep.py` |
+| Bitstreams (32) and Embench FPGA builds (80) | `scripts/r2_bitstreams.sh`, `scripts/r2_embench_fpga.sh` |
+| Repeated clean implementations | `scripts/r2_e1_repeat.sh -n 3` |
+| Core-only post-synthesis and post-route, with the external cores | `scripts/r2_e2_all.sh` |
+| SAIF capture (32) and power/energy | `SWEEP_TAG=r2_stubfree SAIF_DIR=saif_stubfree scripts/r2_saif_v3.sh`, then the same variables with `python3 scripts/r2_power_collect.py` |
+| Directed regression tests | `python3 directed/{mext_branch,csr_ret,rom_load}.py --xlen {32,64} <simulators>` |
+| AAPG against Sail | `python3 directed/aapg_vs_sail.py` |
+| Micro-kernels | `python3 microkernels_r2/run.py` |
+| Workbook | `python3 scripts/r2_build_workbook.py` |
 
 ## Data
+
+Revised manuscript (`v2.0.0`):
+
+- `Research_data_R2_stubfree_1122.xlsx`: the workbook the revised manuscript's tables and
+  numbers come from; each sheet names its source files.
+- `r2_stubfree_results/`: the raw UART output of every board run, with `index.csv`.
+- `riscof-env/logs/r2_*`: board results (`r2_board`), repeated implementations (`r2_e1`),
+  core-only post-synthesis and post-route results (`r2_e2`), CPI stacks (`r2_t8_stubfree`),
+  instruction mix (`r2_t10`), per-iteration costs (`r2_iter`), Embench simulation
+  (`r2_embench_sim`), power (`r2_power_r2_stubfree`), verification (`r2_aapg`, `r2_timing`,
+  `r2_directed_5sp`, `r2_stubfree/pre_freeze/aapg_sail`), and the BRAM and LUT analyses
+  (`r2_e3_stubfree`, `r2_e5`).
+- `riscof-env/microkernels_r2/out/`: per-event penalties; `riscof-env/saif_stubfree/` and
+  `riscof-env/saif_e4/`: the SAIF captures.
+
+Earlier revision (`rv-im100-data-2026-09`):
 
 - `Research_data_MASTER_0921.xlsx`: the master workbook (pre-revision values).
 - `Research_data_0923_frozen.xlsx`: the frozen workbook the revised manuscript's tables and

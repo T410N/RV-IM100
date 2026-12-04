@@ -1,0 +1,37 @@
+# R2 stub-free Embench board runs: RV64I_5SP (5 benchmarks, one bitstream each)
+# Paste every benchmark's UART output below the paste line, in any order. Each output carries its
+# own "EMBENCH <bench> cycles=... instret=..." line, which the parser matches against the sim line here.
+#
+# [crc32]
+#   bitstream: bitstream/r2_stubfree/embench/RV64/RV64I_5SP/RV64I_5SP_embench_crc32.bit
+#   bitstream sha256: 8b51a5cbc8f3604561b85840c5ec28fdbbd7dc253f8c5bc0666b4a9ce50d29ce
+#   build clock: 36 MHz   (reduced clock: did not close at the variant clock (BAUD_DIV 312))
+#   sim (must match exactly): EMBENCH crc32 cycles=43005627 instret=35344048
+# [matmult-int]
+#   bitstream: bitstream/r2_stubfree/embench/RV64/RV64I_5SP/RV64I_5SP_embench_matmult-int.bit
+#   bitstream sha256: d0ed4c67a1a4f9649a8191048bbcc2013804ba2f583f432c6175501fb49e299e
+#   build clock: 37.5 MHz
+#   sim (must match exactly): EMBENCH matmult-int cycles=31994133 instret=25061084
+# [md5sum]
+#   bitstream: bitstream/r2_stubfree/embench/RV64/RV64I_5SP/RV64I_5SP_embench_md5sum.bit
+#   bitstream sha256: dfbf9954c6c6e34721f21154f030ef075d1a36a9cabbf3c244f8af1f8c14f6a6
+#   build clock: 37.5 MHz
+#   sim (must match exactly): EMBENCH md5sum cycles=2947954 instret=2598529
+# [nettle-aes]
+#   bitstream: bitstream/r2_stubfree/embench/RV64/RV64I_5SP/RV64I_5SP_embench_nettle-aes.bit
+#   bitstream sha256: 2b3be062779daa8fb290d8bfef2742ca7aeb67874232dae2af55ff637e083bf7
+#   build clock: 37.5 MHz
+#   sim (must match exactly): EMBENCH nettle-aes cycles=5526933 instret=5212270
+# [statemate]
+#   bitstream: bitstream/r2_stubfree/embench/RV64/RV64I_5SP/RV64I_5SP_embench_statemate.bit
+#   bitstream sha256: 58038db3834f7a2de29f16a60e732ca26167c32eee6ff8f478d849bd7b651ed1
+#   build clock: 37.5 MHz
+#   sim (must match exactly): EMBENCH statemate cycles=3633085 instret=3300066
+# ---- paste the raw UART output below this line (do not edit above) ----
+EMBENCH crc32 cycles=43005627 instret=35344048 verify=OK
+EMBENCH matmult-int cycles=31994133 instret=25061084 verify=OK
+EMBENCH md5sum cycles=2947954 instret=2598529 verify=OK
+EMBENCH nettle-aes cycles=5526933 instret=5212270 verify=OK
+EMBENCH statemate cycles=3633085 instret=3300066 verify=OK
+
+

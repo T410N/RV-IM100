@@ -432,7 +432,7 @@ module RV32IM72F7SP #(
         .address(MEM_alu_result),
         .write_data(data_memory_write_data),
         .write_mask(write_mask),
-        .rom_read_data(rom_read_data_safe),
+        .rom_read_data(rom_read_data),
         .rom_address(),
 
         .read_data(data_memory_read_data)
@@ -617,6 +617,7 @@ module RV32IM72F7SP #(
         .clk(clk),
         .clk_enable(clk_enable),
         .pc_stall(pc_stall),
+        .read_stall(EX_MEM_stall),
         .pc(pc),
         .instruction(im_instruction),
         .rom_address(EX2_alu_result),

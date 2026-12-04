@@ -181,7 +181,7 @@ module HazardUnit (
                 end
             end
             else if (EX2_jump && !pth_done_flush && write_done) begin
-                EX_EX2_flush = 1'b1;
+                EX_EX2_flush = csr_ready;
             end
         end
 

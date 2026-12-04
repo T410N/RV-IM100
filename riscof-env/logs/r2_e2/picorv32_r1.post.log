@@ -1,0 +1,85 @@
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Thu Nov 12 16:57:59 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /home/khwl/Desktop/RV-IM100/riscof-env/scripts/r2_e2_postroute.tcl -notrace
+Command: open_checkpoint /home/khwl/Desktop/RV-IM100/riscof-env/../RV-IM100_RTL/project_files/.sweep/e2/ext_picorv32_r1/routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 1558.316 ; gain = 0.000 ; free physical = 13574 ; free virtual = 28829
+INFO: [Device 21-403] Loading part xc7a200tsbg484-1
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 1784.352 ; gain = 0.000 ; free physical = 13374 ; free virtual = 28630
+INFO: [Netlist 29-17] Analyzing 145 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 1860.102 ; gain = 1.000 ; free physical = 13298 ; free virtual = 28518
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2478.766 ; gain = 0.000 ; free physical = 12739 ; free virtual = 27967
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2478.766 ; gain = 0.000 ; free physical = 12739 ; free virtual = 27967
+Read PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2478.766 ; gain = 0.000 ; free physical = 12739 ; free virtual = 27967
+Read placeStorage: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2486.766 ; gain = 8.000 ; free physical = 12738 ; free virtual = 27969
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2486.766 ; gain = 0.000 ; free physical = 12738 ; free virtual = 27969
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2486.766 ; gain = 0.000 ; free physical = 12738 ; free virtual = 27969
+Read Physdb Files: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2486.766 ; gain = 8.000 ; free physical = 12738 ; free virtual = 27969
+Restored from archive | CPU: 0.180000 secs | Memory: 3.269440 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.11 . Memory (MB): peak = 2486.766 ; gain = 14.938 ; free physical = 12738 ; free virtual = 27969
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2486.766 ; gain = 0.000 ; free physical = 12738 ; free virtual = 27969
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 14 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 10 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+open_checkpoint: Time (s): cpu = 00:00:10 ; elapsed = 00:00:07 . Memory (MB): peak = 2486.801 ; gain = 928.484 ; free physical = 12738 ; free virtual = 27969
+Command: phys_opt_design -directive Explore
+Attempting to get a license for feature 'Implementation' and/or device 'xc7a200t'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7a200t'
+INFO: [Vivado_Tcl 4-241] Physical synthesis in post route mode 
+INFO: [Vivado_Tcl 4-137] Directive used for phys_opt_design is: Explore
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:00.58 ; elapsed = 00:00:00.24 . Memory (MB): peak = 2496.672 ; gain = 0.000 ; free physical = 12738 ; free virtual = 27969
+INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 0.050 | TNS= 0.000 | 
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+19 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+E2_UNROUTED_FINAL 0
+E2_FINAL clk=coreclk period=5.000 wns=0.050 fmax=202.020
+E2_FINAL_UTIL LUT 1539
+E2_FINAL_UTIL LUTRAM 44
+E2_FINAL_UTIL FF 1069
+E2_FINAL_UTIL BRAM 0
+E2_FINAL_UTIL DSP 0
+INFO: [Timing 38-78] ReportTimingParams: -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2531.656 ; gain = 0.000 ; free physical = 12734 ; free virtual = 27966
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2531.656 ; gain = 0.000 ; free physical = 12734 ; free virtual = 27966
+Writing XDEF routing.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2540.562 ; gain = 8.906 ; free physical = 12731 ; free virtual = 27963
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2548.375 ; gain = 13.750 ; free physical = 12715 ; free virtual = 27946
+Wrote PlaceStorage: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2548.375 ; gain = 0.000 ; free physical = 12708 ; free virtual = 27942
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2548.375 ; gain = 0.000 ; free physical = 12708 ; free virtual = 27942
+Wrote Device Cache: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2548.375 ; gain = 0.000 ; free physical = 12708 ; free virtual = 27943
+Write Physdb Complete: Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2548.375 ; gain = 16.719 ; free physical = 12708 ; free virtual = 27943
+INFO: [Common 17-1381] The checkpoint '/home/khwl/Desktop/RV-IM100/RV-IM100_RTL/project_files/.sweep/e2/ext_picorv32_r1/final.dcp' has been generated.
+E2_OK threads=4
+INFO: [Common 17-206] Exiting Vivado at Thu Nov 12 16:58:09 2026...

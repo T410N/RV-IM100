@@ -1,0 +1,31 @@
+sim                                handler  ecall      x1       misaligned lh (informative)
+socs_RV32I_5SP 13 words ok         0x0      ok  (s4=0x1111)
+socs_RV32IM_5SP 13 words ok         0x0      ok  (s4=0x1111)
+socs_RV32IM_6SP 19 words ok         0x0      ok  (s4=0x1111)
+socs_RV32IM_7SP 19 words ok         0x0      ok  (s4=0x1111)
+Traceback (most recent call last):
+  File "/home/khwl/Desktop/RV-IM100/riscof-env/directed/rom_handler.py", line 142, in <module>
+    main()
+  File "/home/khwl/Desktop/RV-IM100/riscof-env/directed/rom_handler.py", line 120, in main
+    words = handler_words(imem)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/khwl/Desktop/RV-IM100/riscof-env/directed/rom_handler.py", line 56, in handler_words
+    for m in re.finditer(r"data\[(\d+)\]\s*=\s*\{([^}]*)\};", open(path, errors="replace").read()):
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''
+sim                                handler  ecall      x1       misaligned lh (informative)
+socs_RV64I_5SP 13 words ok         0x0      ok  (s4=0x1111)
+socs_RV64IM_5SP 13 words ok         0x0      ok  (s4=0x1111)
+socs_RV64IM_6SP 19 words ok         0x0      ok  (s4=0x1111)
+socs_RV64IM_7SP 19 words ok         0x0      ok  (s4=0x1111)
+socs_RV64IM_7SP_BRAM 19 words ok         0x0      ok  (s4=0x1111)
+Traceback (most recent call last):
+  File "/home/khwl/Desktop/RV-IM100/riscof-env/directed/rom_handler.py", line 142, in <module>
+    main()
+  File "/home/khwl/Desktop/RV-IM100/riscof-env/directed/rom_handler.py", line 120, in main
+    words = handler_words(imem)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/khwl/Desktop/RV-IM100/riscof-env/directed/rom_handler.py", line 56, in handler_words
+    for m in re.finditer(r"data\[(\d+)\]\s*=\s*\{([^}]*)\};", open(path, errors="replace").read()):
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: ''

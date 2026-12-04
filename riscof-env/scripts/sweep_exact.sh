@@ -18,8 +18,9 @@ import csv
 for r in csv.DictReader(open('$ROOT/evidence/CONFIGURATIONS_perbench.csv')):
     if r['variant']=='$v' and r['benchmark']=='$b': print(r['xpr'])")
 src="$ROOT/RV-IM100_RTL/project_files/$(dirname "$xpr")"
-work="$ROOT/RV-IM100_RTL/project_files/.sweep/${v}_${b}"
-OUT="$ENV_DIR/logs/sweep_exact/${v}_${b}"; mkdir -p "$OUT"
+# SWEEP_TAG keeps a campaign apart from earlier working copies and logs (R2: SWEEP_TAG=r2).
+work="$ROOT/RV-IM100_RTL/project_files/.sweep/${SWEEP_TAG:+$SWEEP_TAG/}${v}_${b}"
+OUT="$ENV_DIR/logs/sweep_exact${SWEEP_TAG:+_$SWEEP_TAG}/${v}_${b}"; mkdir -p "$OUT"
 if [ ! -d "$work" ]; then
   mkdir -p "$(dirname "$work")"
   cp -a "$src" "$work"

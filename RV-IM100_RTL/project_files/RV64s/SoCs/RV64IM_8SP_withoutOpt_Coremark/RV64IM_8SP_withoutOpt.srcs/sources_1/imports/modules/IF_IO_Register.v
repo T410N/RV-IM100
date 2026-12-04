@@ -62,14 +62,14 @@ wire is_m_extend = (ID_opcode == `OPCODE_RTYPE || ID_opcode == `OPCODE_RTYPE_WOR
 reg est_pending = 1'b0;
 reg [XLEN-1:0] est_target = {XLEN{1'b0}};
 
-wire est_squash = branch_estimation && !IF_IO_stall && !is_m_extend;
+wire est_squash = branch_estimation && !IF_IO_stall;
 // A redirect is outstanding and the instruction in IF is not its target.
 wire est_wrong_path = est_pending && !est_squash && (IF_pc != est_target);
 
 
 always @(posedge clk) begin
     if (clk_enable) begin
-        if (flush || (branch_estimation && !IF_IO_stall && !is_m_extend) || (jump && !IF_IO_stall)) begin   
+        if (flush || (branch_estimation && !IF_IO_stall) || (jump && !IF_IO_stall)) begin   
             flush_reg <= 1'b1;
             is_load_use_hazard <= 1'b0;
             IO_pc <= {XLEN{1'b0}};

@@ -10,9 +10,10 @@ memory in LUTRAM while the BRAM/8SP designs hold it in block RAM.
 POST-SYNTHESIS: routing is estimated, so these are comparable to each other but
 not to the SoC post-route numbers.
 """
-import re, csv, pathlib
+import os, re, csv, pathlib
 
-LOGS = pathlib.Path(__file__).resolve().parent.parent / "logs" / "coresynth"
+# CORESYNTH_LOGS / CORESYNTH_OUT redirect input and output (the R1 CSV is never overwritten by a later run)
+LOGS = pathlib.Path(os.environ.get("CORESYNTH_LOGS") or pathlib.Path(__file__).resolve().parent.parent / "logs" / "coresynth")
 PWR = ["Clocks", "Slice Logic", "Signals", "Block RAM", "DSPs", "I/O",
        "Static Power", "Total"]
 ORDER = ["RV32I_5SP", "RV32IM_5SP", "RV32IM_6SP", "RV32IM_7SP", "RV32IM_7SP_BRAM",
@@ -66,7 +67,7 @@ for name in ORDER:
         p_static=pwr.get("Static Power"), p_total=pwr.get("Total"),
     ))
 
-out = LOGS.parent / "core_synth.csv"
+out = pathlib.Path(os.environ.get("CORESYNTH_OUT") or LOGS.parent / "core_synth.csv")
 cols = ["variant", "status", "top", "constraint_mhz", "wns_ns", "fmax_mhz", "lut",
         "lut_logic", "lutram", "ff", "bram", "dsp", "p_clocks", "p_signals",
         "p_logic", "p_bram", "p_dsp", "p_io", "p_static", "p_total"]

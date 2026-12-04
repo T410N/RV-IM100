@@ -179,20 +179,35 @@ sub-word store (`sb`, `sh`, and `sw` on RV64).
 UART TX MMIO address. `Data_Memory` decodes it as neither RAM nor ROM, so
 nothing in the core reacts; `sim_top` snoops it and stops.
 
-**NOPs around CSR accesses in `RVMODEL_BOOT`.** The CSR read path takes two
-cycles and is not interlocked against a preceding register write, so
-`la t0, X` immediately followed by `csrw mtvec, t0` reads a stale `t0` on the
-deeper pipelines. The padding is confined to the model boot and halt hooks —
-which are model-specific by design — so ordinary data hazards are still
-exercised by the tests themselves.
+**NOPs around CSR accesses in `RVMODEL_BOOT`.** R1 added them because
+`la t0, X` immediately followed by `csrw mtvec, t0` was thought to write a
+stale `t0` on the deeper pipelines. `directed/csr_hazard.py` (R2) shows that
+the register operand of a CSR write is correct on all 16 variants. The hazard
+that does exist is CSR-to-CSR: a CSR read within 3 (5SP), 4 (6SP–7SP_BRAM_Opt)
+or 5 (8SP) instructions of a write to the same CSR returns the old value. The
+padding covers that and is kept unchanged. It is confined to the model boot and
+halt hooks, which are model-specific by design, so ordinary data hazards are
+still exercised by the tests themselves.
 
 ## Known deviations from stock upstream
 
-`riscv-test-suite/env/arch_test.h` in the arch-test checkout carries an
-uncommitted local edit: `TEST_JALR_OP` guards `LA(rd,5b)` with `.ifnc rd,x0`.
-Both the DUT and the reference compile with it, so results stay self-consistent,
-but it is a deviation from released 2.7.4 and should be reverted or documented
-before the results are published.
+`riscv-test-suite/env/arch_test.h` in the arch-test checkout carries one local
+change, needed because the installed binutils (2.46, both toolchains) rejects
+`la x0, sym` ("illegal operands"), which stock 2.7.4 emits in `TEST_JALR_OP`
+(jalr-01) for the `rd = x0` case. Older binutils accepted it.
+
+- R1 skipped that `LA(rd,5b)` when `rd` is `x0` (`.ifnc rd,x0`). The preload of
+  `x0` is architecturally a no-op, but skipping it shortens jalr-01's code.
+- R2 (2026-11-09) instead writes the `rd = x0` case as the `auipc`/`addi` pair
+  that `la` expands to (`LA_X0`), so jalr-01 assembles to the same instruction
+  sequence as stock 2.7.4. The diff against the 2.7.4 tag is additions only.
+  RISCOF I group: 704/704 on all 16 variants (`logs/r2_m1/`); no other test
+  uses the macro.
+
+Both versions are kept in `arch-test-patches/` (`arch_test_h.r1.patch`,
+`arch_test_h.r2.patch`, against the 2.7.4 tag). The checkout itself is two
+commits past the tag (`6f7f47bd`); those commits change only
+`spec/TestFormatSpec.adoc`, so the test sources are 2.7.4's.
 
 `riscof arch-test --show-version` reports "Not the riscv-arch-test repo" because
 the clone's remote is `riscv-non-isa/riscv-arch-test` while RISCOF matches

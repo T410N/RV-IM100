@@ -46,6 +46,16 @@ def find_image(v, bench):
     substring match would silently profile the wrong binary.
     """
     d = project_dir(v)
+    if os.environ.get("BOARD_ROOT"):   # R2: the routed sweep copies, RV-IM100_RTL/project_files/.sweep/r2/<v>_<bench>
+        d = os.path.join(os.environ["BOARD_ROOT"], "%s_%s" % (v["name"].replace("socs_", ""), bench))
+        # a sweep copy holds the image of every clock it tried: take the one the build loads
+        skip = re.compile(r"\.cache/|\.runs/|\.gen/|\.ip_user_files/|\.sim/")
+        for dp, _, fs in os.walk(d):
+            if "Instruction_Memory.v" in fs and not skip.search(dp + "/"):
+                name = re.search(r'\$readmemh\("\./([^"]+)"', open(os.path.join(dp, "Instruction_Memory.v")).read()).group(1)
+                hits = [os.path.join(p, name) for p, _, f2 in os.walk(d) if name in f2 and not skip.search(p + "/")]
+                return hits[0] if hits else None
+        return None
     if not d:
         return None
     isa = "RV%d%s" % (v["xlen"], v["ext"])
@@ -104,7 +114,8 @@ def main():
             exe = os.path.join(ENV, "build", v["name"], "Vsim_top")
             if not os.path.isfile(exe):
                 print("!! %-28s no simulator" % v["name"]); continue
-            out = os.path.join(ENV, "build", v["name"], "prof_%s" % bench)
+            out = os.path.join(os.environ.get("PROF_DIR", os.path.join(ENV, "build", v["name"])),
+                               "%sprof_%s" % (v["name"] + "_" if os.environ.get("PROF_DIR") else "", bench))
             r = subprocess.run(
                 f"{exe} +HEX={img} +NOHALT +MAX_INSTR={args.instr} "
                 f"+PROF={out}.txt +UART={out}.uart +MAX_CYCLES=400000000",

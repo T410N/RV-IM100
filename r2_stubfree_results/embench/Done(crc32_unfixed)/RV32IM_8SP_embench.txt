@@ -1,0 +1,38 @@
+# R2 stub-free Embench board runs: RV32IM_8SP (5 benchmarks, one bitstream each)
+# Paste every benchmark's UART output below the paste line, in any order. Each output carries its
+# own "EMBENCH <bench> cycles=... instret=..." line, which the parser matches against the sim line here.
+#
+# [crc32]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP/RV32IM_8SP_embench_crc32.bit
+#   bitstream sha256: 4c4c9e7a75a5b0085873719e2a53f0e4c2ef07e61485b0d03752ea9ef11196ea
+#   build clock: 125 MHz
+#   sim (must match exactly): EMBENCH crc32 cycles=9241800 instret=4183391
+#   (corrected 2026-11-22: was cycles=9241460 instret=4183221, taken from build/embench, not this bitstream's image; reference riscof-env/logs/r2_embench_fpga_sim/embench_fpga_sim_r2.csv)
+# [matmult-int]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP/RV32IM_8SP_embench_matmult-int.bit
+#   bitstream sha256: d3c2c7d015ab2a9134307ebc1762ac0b52f3d547a8b7350740eaeb07a9fd1195
+#   build clock: 125 MHz
+#   sim (must match exactly): EMBENCH matmult-int cycles=5767801 instret=3016415
+# [md5sum]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP/RV32IM_8SP_embench_md5sum.bit
+#   bitstream sha256: 557a4f2bae974b810598b02930b71db316b4981f158537da23c1764dd03fa644
+#   build clock: 125 MHz
+#   sim (must match exactly): EMBENCH md5sum cycles=5243213 instret=2514844
+# [nettle-aes]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP/RV32IM_8SP_embench_nettle-aes.bit
+#   bitstream sha256: 5956d546c8edcfc8059aeb527dfe2dfa0b70fdfa62a4ae8160b27b18f66a7901
+#   build clock: 125 MHz
+#   sim (must match exactly): EMBENCH nettle-aes cycles=6148809 instret=4471501
+# [statemate]
+#   bitstream: bitstream/r2_stubfree/embench/RV32/RV32IM_8SP/RV32IM_8SP_embench_statemate.bit
+#   bitstream sha256: 7fc5841c5de87bdff51176b6411b06353ded19503223d22eb5205ab3f59341ec
+#   build clock: 125 MHz
+#   sim (must match exactly): EMBENCH statemate cycles=7073010 instret=3313389
+# ---- paste the raw UART output below this line (do not edit above) ----
+EMBENCH crc32 cycles=9241800 instret=4183391 verify=OK
+EMBENCH matmult-int cycles=5767801 instret=3016415 verify=OK
+EMBENCH md5sum cycles=5243213 instret=2514844 verify=OK
+EMBENCH nettle-aes cycles=6148809 instret=4471501 verify=OK
+EMBENCH statemate cycles=7073010 instret=3313389 verify=OK
+
+

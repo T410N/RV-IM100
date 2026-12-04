@@ -1,0 +1,11 @@
+# E2 validity of the out-of-context routed checkpoints (work plan §6)
+
+`scripts/r2_e2_validity.tcl` opened each `RV-IM100_RTL/project_files/.sweep/e2/<core>/routed.dcp` (26: the 16 RV-IM100 cores, the comparison cores under the R1 and the RV-IM100 synthesis setting, and the two 4 ns PicoRV32 runs that are not reported) and wrote `report_route_status`, `report_drc`, `check_timing -verbose`, `report_timing_summary -report_unconstrained` and `report_clocks` to `<core>/`. `scripts/r2_e2_validity.py` -> `e2_validity.csv`.
+
+Reported rows (16 RV-IM100 cores + PicoRV32 / RVCoreP / VexRiscv / VexRiscv no-debug, perf setting):
+- **Routing complete:** 0 unrouted or partially routed nets, 0 nets with routing errors.
+- **DRC:** 0 errors, 0 critical warnings. Warnings only: CFGBVS-1 (no configuration-bank voltage in an OOC core), DSP pipelining advisories DPIP-1 / DPOP-1 / DPOP-2 / DPOR-1, RTSTAT-10 (core outputs that drive top-level ports have no load out of context), and on VexRiscv REQP-1840 (RAMB18 async control) and CHECK-3 (report rule limit).
+- **Constraints:** one clock per core, 5.000 ns on the core's clock port, source on BUFGCTRL_X0Y0 (HD.CLK_SRC), part xc7a200tsbg484-1, for all 20. check_timing: 0 no_clock, 0 constant_clock, 0 pulse_width, **0 unconstrained internal endpoints**, 0 multiple_clock, 0 generated clocks, 0 loops, 0 partial I/O delay, 0 latch loops. The only flagged items are input ports without input delay and output ports without output delay (34-113 / 101-429 per core): by design, the core-only boundary times register-to-register paths, identically for every core (I/O paths are not part of the comparison).
+- **Hold:** 0 failing endpoints (WHS +0.017 to +0.166 ns).
+- **Setup:** WNS / Fmax = 1000 / (5 - WNS) equal to `logs/r2_e2/e2_postroute.csv` for every core (e.g. RV32IM_8SP -3.084 ns, 123.701 MHz; RV64IM_8SP 104.406; RVCoreP 176.149; VexRiscv 175.162; VexRiscv no-debug 183.184). PicoRV32 meets 5 ns (WNS +0.111): reported as >= 204.5 MHz (1000 / (5 - 0.111), as in e2_postroute.csv), meeting the 5 ns target, not as its maximum (the `fmax_mhz` column of e2_validity.csv floors a met target at 200).
+- The flow ends at `route_design -directive Explore -tns_cleanup` for every core; the post-route `phys_opt_design` of the SoC flow is not included (Vivado 2025.2 segfault, see E2).

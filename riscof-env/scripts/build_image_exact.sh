@@ -41,13 +41,19 @@ m=float('$mhz'); s=f'{m:.6f}'.rstrip('0').rstrip('.')
 print(f'${target}_${isaname}_{s}MHz.mem')")
 out="$BM/$sub/$name"
 
-( cd "$BM/$dir" && make clean >/dev/null 2>&1 \
+# Build in a private copy of the source directory.  Building in $BM/$dir itself let
+# concurrent sweep workers race on the shared objects: on 2026-11-10 the R2 sweep's
+# "coremark_RV64IM_38MHz.mem" came out byte-identical to the 45 MHz build.
+bd=$(mktemp -d "${TMPDIR:-/tmp}/img_${target}_${isaname}_XXXX")
+trap 'rm -rf "$bd"' EXIT
+rm -f "$out"
+( cp -r "$BM/$dir/." "$bd/" && cd "$bd" && make clean >/dev/null 2>&1 \
   && make CPU_FREQ_HZ="$hz" \
        ARCH_FLAGS="-march=${isa}_zicsr -mabi=${abi}" \
        ASFLAGS="-march=${isa}_zicsr -mabi=${abi} -Wa,-march=${isa}_zicsr" \
        FLAGS_STR="\"-O2 -march=${isa}_zicsr -mabi=${abi} -fno-common -funroll-loops\"" \
        verilog >/dev/null 2>&1 \
-  && cp "$target.mem" "$out" )
+  && cp "$target.mem" "$out.tmp.$$" && mv "$out.tmp.$$" "$out" )
 if [ -s "$out" ]; then
   printf "  BUILT %-44s %s Hz  %s words\n" "$name" "$hz" "$(wc -l < "$out")"
   echo "$out"

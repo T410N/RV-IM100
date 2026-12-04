@@ -1,0 +1,38 @@
+1200 cases (expected per case: returned 4, fall-through 0)
+socs_RV32IM_8SP              halt  1200/1200 cases correct
+1200 cases (expected per case: returned 4, fall-through 0)
+socs_RV64IM_7SP_BRAM_Opt     halt  1176/1200 cases correct
+      addi / beq_taken / depth 0                  1: csrr_before-g1:4/8
+      addi / beq_taken / depth 1                  1: csrr_before-g0:4/8
+      addi / jal / depth 0                        1: csrr_before-g1:4/8
+      addi / jal / depth 1                        1: csrr_before-g0:4/8
+      csrr_mcycle / beq_taken / depth 0           1: csrr_before-g1:4/8
+      csrr_mcycle / beq_taken / depth 1           1: csrr_before-g0:4/8
+      csrr_mcycle / jal / depth 0                 1: csrr_before-g0:4/8
+      csrr_mcycle / jal / depth 1                 1: csrr_before-g0:4/8
+      csrr_mcycle / jalr / depth 0                1: csrr_before-g0:4/8
+      csrr_mcycle / jalr / depth 1                1: csrr_before-g0:4/8
+      csrr_mcycle / ret / depth 0                 1: csrr_before-g0:4/8
+      csrr_mcycle / ret / depth 1                 1: csrr_before-g0:4/8
+      csrr_minstret / beq_taken / depth 0         1: csrr_before-g1:4/8
+      csrr_minstret / beq_taken / depth 1         1: csrr_before-g0:4/8
+      csrr_minstret / jal / depth 0               1: csrr_before-g0:4/8
+      csrr_minstret / jal / depth 1               1: csrr_before-g0:4/8
+      csrr_minstret / jalr / depth 0              1: csrr_before-g0:4/8
+      csrr_minstret / jalr / depth 1              1: csrr_before-g0:4/8
+      csrr_minstret / ret / depth 0               1: csrr_before-g0:4/8
+      csrr_minstret / ret / depth 1               1: csrr_before-g0:4/8
+      csrrs_mscratch / beq_taken / depth 0        1: csrr_before-g1:4/8
+      csrrs_mscratch / beq_taken / depth 1        1: csrr_before-g0:4/8
+      csrrs_mscratch / jal / depth 0              1: csrr_before-g0:4/8
+      csrrs_mscratch / jal / depth 1              1: csrr_before-g0:4/8
+768 cases; reference socs_RV32IM_5SP self-check: ok
+socs_RV32IM_8SP              halt  768/768 cases identical to the 5-stage reference
+1248 cases; reference socs_RV64IM_5SP self-check: ok
+socs_RV64IM_7SP_BRAM_Opt     halt  1248/1248 cases identical to the 5-stage reference
+832 cases; reference socs_RV32IM_5SP vs table: ok
+socs_RV32IM_8SP              halt  832/832 loads correct
+928 cases; reference socs_RV64IM_5SP vs table: ok
+socs_RV64IM_7SP_BRAM_Opt     halt  928/928 loads correct
+socs_RV32IM_8SP              match 20/20   diff 0   timeout 0
+socs_RV64IM_7SP_BRAM_Opt     match 20/20   diff 0   timeout 0

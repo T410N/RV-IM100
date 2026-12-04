@@ -18,17 +18,17 @@ module CSRFile #(
     output reg csr_ready                  // signal to stall the process while accessing the CSR until it outputs the desired value.
     );
 
-    wire [XLEN-1:0] mvendorid = 32'h52_56_4B_43;    // "RVKC" ; "R"ISC-"V", "K"HWL & "C"hoiCube84.
-    wire [XLEN-1:0] marchid   = 32'h34_36_53_35;    // "46S5" ; "46"F arch based "S"uper scalar "5"-Stage Pipeline Architecture.
-    wire [XLEN-1:0] mimpid    = 32'h34_36_49_31;    // "46I1" ; "46" instructions RISC-V RV32"I" Revision "1".
-    wire [XLEN-1:0] mhartid   = 32'h52_4B_43_30;    // "RKC0" ; "R"oad to "K"AIST "C"ore 0.
-    wire [XLEN-1:0] mstatus   = 32'h00001800;    // MPP[12:11] = 11
-    wire [XLEN-1:0] misa      = 32'h40001100;    // MXL = 32; misa[31:30] = 01. RV32"I"; misa[8] = 1.
-
+    wire [XLEN-1:0] mvendorid = 32'h52_4B_43_21;    // RISC-KC!
+    wire [XLEN-1:0] marchid   = 32'h33_32_49_4D;    // RV32IM
+    wire [XLEN-1:0] mhartid   = 32'h4E_41_4E_41;    // NANA
+    wire [XLEN-1:0] mstatus   = 32'h00001800;       // MPP[12:11] = 11
+    wire [XLEN-1:0] misa      = 32'h40001100;       // MXL = 1; XLEN = 32; misa[31:30] = 01. "I" misa[8], "M" misa[12].
     reg [XLEN-1:0] mtvec;
     reg [XLEN-1:0] mepc;
     reg [XLEN-1:0] mcause;
 
+    // RV32 keeps the architectural 64-bit counters and exposes the upper
+    // halves through mcycleh / minstreth.
     reg [63:0] mcycle;
     reg [63:0] minstret;
 
@@ -36,30 +36,30 @@ module CSRFile #(
     reg [XLEN-1:0] csr_read_data;
 
     wire csr_access;
+
     assign csr_access = valid_csr_address;
 
     localparam [XLEN-1:0] DEFAULT_mtvec  = 32'h00006D60;
     localparam [XLEN-1:0] DEFAULT_mepc   = {XLEN{1'b0}};
     localparam [XLEN-1:0] DEFAULT_mcause = {XLEN{1'b0}};
-    localparam [XLEN-1:0] DEFAULT_mcycle = 32'b0;
-    localparam [XLEN-1:0] DEFAULT_minstret = 32'b0;
+    localparam [63:0] DEFAULT_mcycle = 64'b0;
+    localparam [63:0] DEFAULT_minstret = 64'b0;
     // Read Operation.
     always @(*) begin
         case (csr_read_address)
-        12'hB00: csr_read_data = mcycle[XLEN-1:0];
-        12'hB02: csr_read_data = minstret[XLEN-1:0];
-        12'hB80: csr_read_data = mcycle[63:32];
-        12'hB82: csr_read_data = minstret[63:32];
-        12'hF11: csr_read_data = mvendorid;
-        12'hF12: csr_read_data = marchid;
-        12'hF13: csr_read_data = mimpid;
-        12'hF14: csr_read_data = mhartid;
-        12'h300: csr_read_data = mstatus;
-        12'h301: csr_read_data = misa;
-        12'h305: csr_read_data = mtvec;
-        12'h341: csr_read_data = mepc;
-        12'h342: csr_read_data = mcause;
-        default: csr_read_data = {XLEN{1'b0}};
+            12'hB00: csr_read_data = mcycle[XLEN-1:0];
+            12'hB02: csr_read_data = minstret[XLEN-1:0];
+            12'hB80: csr_read_data = mcycle[63:32];      // mcycleh
+            12'hB82: csr_read_data = minstret[63:32];    // minstreth
+            12'hF11: csr_read_data = mvendorid;
+            12'hF12: csr_read_data = marchid;
+            12'hF14: csr_read_data = mhartid;
+            12'h300: csr_read_data = mstatus;
+            12'h301: csr_read_data = misa;
+            12'h305: csr_read_data = mtvec;
+            12'h341: csr_read_data = mepc;
+            12'h342: csr_read_data = mcause;
+            default: csr_read_data = {XLEN{1'b0}};
         endcase
 
         if (reset) begin

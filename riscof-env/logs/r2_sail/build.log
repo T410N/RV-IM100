@@ -1,0 +1,550 @@
+>>> opam update 12:10:57
+
+<><> Updating package repositories ><><><><><><><><><><><><><><><><><><><><><><>
+[default] synchronised from https://opam.ocaml.org
+default (at https://opam.ocaml.org): 
+    [INFO] opam is out-of-date. Please consider updating (https://opam.ocaml.org/doc/Install.html)
+
+default (at https://opam.ocaml.org): 
+    [INFO] please ensure to have GNU patch installed as `patch`. Otherwise update may fail silently (since it can't remove files).
+
+default (at https://opam.ocaml.org): 
+    [WARNING] opam >= 2.5.2 includes important security fixes; please consider upgrading (https://opam.ocaml.org/doc/Install.html)
+
+Now run 'opam upgrade' to apply any package updates.
+>>> create switch sail020 12:11:11
+
+<><> Installing new switch packages <><><><><><><><><><><><><><><><><><><><><><>
+Switch invariant: ["ocaml-base-compiler" {= "4.14.2"}]
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved ocaml-config.2  (cached)
+∗ installed base-bigarray.base
+∗ installed base-threads.base
+∗ installed base-unix.base
+∗ installed ocaml-options-vanilla.1
+⬇ retrieved ocaml-base-compiler.4.14.2  (cached)
+∗ installed ocaml-base-compiler.4.14.2
+∗ installed ocaml-config.2
+∗ installed ocaml.4.14.2
+Done.
+# Run eval $(opam env --switch=sail020) to update the current shell environment
+>>> install sail 0.20.2 12:12:58
+The following actions will be performed:
+  ∗ install ocamlbuild         0.16.1     [required by lem, linksem]
+  ∗ install conf-findutils     1          [required by lem]
+  ∗ install dune               3.25.0     [required by sail]
+  ∗ install conf-gmp           5          [required by libsail]
+  ∗ install conf-pkg-config    5          [required by zarith]
+  ∗ install num                1.6        [required by lem]
+  ∗ install ocamlfind          1.9.8      [required by linksem, lem, ott]
+  ∗ install yojson             3.0.0      [required by libsail]
+  ∗ install top-closure        3.25.0     [required by stdune]
+  ∗ install sail_maker         0.20.2     [required by sail]
+  ∗ install pprint             20230830   [required by libsail]
+  ∗ install pp                 2.0.0      [required by dune-private-libs]
+  ∗ install ordering           3.25.0     [required by dyn, stdune]
+  ∗ install ocamlgraph         2.2.0      [required by ott]
+  ∗ install menhirSdk          20260209   [required by menhir]
+  ∗ install menhirLib          20260209   [required by menhir]
+  ∗ install menhirGLR          20260209   [required by menhir]
+  ∗ install menhirCST          20260209   [required by menhir]
+  ∗ install linenoise          1.5.1      [required by sail]
+  ∗ install fs-io              3.25.0     [required by stdune]
+  ∗ install csexp              1.5.2      [required by dune-private-libs]
+  ∗ install base64             3.5.2
+  ∗ install zarith             1.14       [required by lem]
+  ∗ install base-bytes         base
+  ∗ install dyn                3.25.0     [required by dune-private-libs]
+  ∗ install ott                0.34       [required by libsail]
+  ∗ install menhir             20260209   [required by libsail]
+  ∗ install lem                2026-05-01 [required by libsail]
+  ∗ install omd                1.3.2
+  ∗ install stdune             3.25.0     [required by dune-private-libs]
+  ∗ install linksem            0.8        [required by libsail]
+  ∗ install dune-private-libs  3.25.0     [required by dune-site]
+  ∗ install dune-site          3.25.0     [required by libsail]
+  ∗ install libsail            0.20.2     [required by sail]
+  ∗ install sail_sv_backend    0.20.2
+  ∗ install sail_smt_backend   0.20.2
+  ∗ install sail_output        0.20.2
+  ∗ install sail_ocaml_backend 0.20.2
+  ∗ install sail_lem_backend   0.20.2
+  ∗ install sail_lean_backend  0.20.2
+  ∗ install sail_latex_backend 0.20.2
+  ∗ install sail_doc_backend   0.20.2
+  ∗ install sail_coq_backend   0.20.2
+  ∗ install sail_c_backend     0.20.2
+  ∗ install sail               0.20.2
+===== ∗ 45 =====
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⬇ retrieved conf-gmp.5  (cached)
+⬇ retrieved conf-pkg-config.5  (cached)
+⬇ retrieved base64.3.5.2  (cached)
+⬇ retrieved csexp.1.5.2  (cached)
+∗ installed conf-findutils.1
+∗ installed conf-gmp.5
+∗ installed conf-pkg-config.5
+⬇ retrieved dune.3.25.0  (https://opam.ocaml.org/cache)
+⬇ retrieved dyn.3.25.0  (cached)
+⬇ retrieved fs-io.3.25.0  (cached)
+⬇ retrieved lem.2026-05-01  (cached)
+⬇ retrieved dune-private-libs.3.25.0  (https://opam.ocaml.org/cache)
+⬇ retrieved linenoise.1.5.1  (cached)
+⬇ retrieved linksem.0.8  (cached)
+⬇ retrieved dune-site.3.25.0  (https://opam.ocaml.org/cache)
+⬇ retrieved menhir.20260209  (https://opam.ocaml.org/cache)
+⬇ retrieved menhirGLR.20260209  (cached)
+⬇ retrieved menhirLib.20260209  (cached)
+⬇ retrieved menhirSdk.20260209  (cached)
+⬇ retrieved num.1.6  (cached)
+⬇ retrieved ocamlbuild.0.16.1  (cached)
+⬇ retrieved ocamlfind.1.9.8  (cached)
+⬇ retrieved ocamlgraph.2.2.0  (cached)
+⬇ retrieved omd.1.3.2  (cached)
+⬇ retrieved ordering.3.25.0  (cached)
+∗ installed num.1.6
+⬇ retrieved ott.0.34  (cached)
+⬇ retrieved pp.2.0.0  (cached)
+⬇ retrieved pprint.20230830  (cached)
+⬇ retrieved libsail.0.20.2  (https://opam.ocaml.org/cache)
+∗ installed ocamlfind.1.9.8
+∗ installed base-bytes.base
+⬇ retrieved menhirCST.20260209  (https://opam.ocaml.org/cache)
+⬇ retrieved sail.0.20.2  (cached)
+⬇ retrieved sail_c_backend.0.20.2  (cached)
+∗ installed ocamlbuild.0.16.1
+⬇ retrieved sail_coq_backend.0.20.2  (cached)
+⬇ retrieved sail_doc_backend.0.20.2  (cached)
+⬇ retrieved sail_latex_backend.0.20.2  (cached)
+⬇ retrieved sail_lean_backend.0.20.2  (cached)
+⬇ retrieved sail_lem_backend.0.20.2  (cached)
+⬇ retrieved sail_maker.0.20.2  (cached)
+⬇ retrieved sail_ocaml_backend.0.20.2  (cached)
+⬇ retrieved sail_output.0.20.2  (cached)
+⬇ retrieved sail_smt_backend.0.20.2  (cached)
+⬇ retrieved stdune.3.25.0  (cached)
+⬇ retrieved sail_sv_backend.0.20.2  (cached)
+⬇ retrieved top-closure.3.25.0  (cached)
+⬇ retrieved yojson.3.0.0  (cached)
+⬇ retrieved zarith.1.14  (cached)
+∗ installed dune.3.25.0
+∗ installed base64.3.5.2
+∗ installed csexp.1.5.2
+∗ installed fs-io.3.25.0
+∗ installed linenoise.1.5.1
+∗ installed menhirCST.20260209
+∗ installed menhirGLR.20260209
+∗ installed menhirLib.20260209
+∗ installed menhirSdk.20260209
+∗ installed ordering.3.25.0
+∗ installed pp.2.0.0
+∗ installed pprint.20230830
+∗ installed top-closure.3.25.0
+∗ installed zarith.1.14
+∗ installed sail_maker.0.20.2
+∗ installed dyn.3.25.0
+∗ installed ocamlgraph.2.2.0
+∗ installed omd.1.3.2
+∗ installed yojson.3.0.0
+∗ installed stdune.3.25.0
+∗ installed dune-private-libs.3.25.0
+∗ installed menhir.20260209
+∗ installed dune-site.3.25.0
+∗ installed ott.0.34
+∗ installed lem.2026-05-01
+∗ installed linksem.0.8
+∗ installed libsail.0.20.2
+∗ installed sail_c_backend.0.20.2
+∗ installed sail_doc_backend.0.20.2
+∗ installed sail_latex_backend.0.20.2
+∗ installed sail_output.0.20.2
+∗ installed sail_lean_backend.0.20.2
+∗ installed sail.0.20.2
+∗ installed sail_lem_backend.0.20.2
+∗ installed sail_smt_backend.0.20.2
+∗ installed sail_ocaml_backend.0.20.2
+∗ installed sail_coq_backend.0.20.2
+∗ installed sail_sv_backend.0.20.2
+Done.
+# Run eval $(opam env) to update the current shell environment
+Sail 0.20.2 (sail @ opam-v2.1.5 0.20.2)
+>>> configure + build 12:15:52
+-- Found Git: /bin/git (found version "2.56.0") 
+-- Building versions: r2-pre-stubfree (git), 0.13.1 (cmake).
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test LINKER_SUPPORTS_NO_UNDEFINED
+-- Performing Test LINKER_SUPPORTS_NO_UNDEFINED - Success
+-- Performing Test HAVE_WIMPLICIT_FALLTHROUGH
+-- Performing Test HAVE_WIMPLICIT_FALLTHROUGH - Success
+-- Found PkgConfig: /bin/pkg-config (found version "1.8.1") 
+-- Found GMP: /usr/lib/x86_64-linux-gnu/libgmp.so  
+-- Found sail: /home/khwl/.opam/sail020/bin/sail
+-- Sail library directory: /home/khwl/.opam/sail020/share/sail
+-- jsoncons v1.8.1
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Sail version: Sail 0.20.2 (sail @ opam-v2.1.5 0.20.2)
+-- Configuring done (11.5s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/khwl/sail-riscv/build_sail020
+[1/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_bf16UIToCommonNaN.c.o
+[2/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_commonNaNToBF16UI.c.o
+[3/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_commonNaNToF16UI.c.o
+[4/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_commonNaNToF128UI.c.o
+[5/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_extF80MToCommonNaN.c.o
+[6/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_commonNaNToF32UI.c.o
+[7/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_commonNaNToF64UI.c.o
+[8/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/extF80M_isSignalingNaN.c.o
+[9/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_commonNaNToExtF80M.c.o
+[10/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_commonNaNToExtF80UI.c.o
+[11/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_extF80UIToCommonNaN.c.o
+[12/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/f128M_isSignalingNaN.c.o
+[13/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_f128UIToCommonNaN.c.o
+[14/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_f128MToCommonNaN.c.o
+[15/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_f16UIToCommonNaN.c.o
+[16/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_f32UIToCommonNaN.c.o
+[17/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_f64UIToCommonNaN.c.o
+[18/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/softfloat_raiseFlags.c.o
+[19/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_propagateNaNF64UI.c.o
+[20/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_propagateNaNF32UI.c.o
+[21/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_propagateNaNF128UI.c.o
+[22/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_propagateNaNExtF80UI.c.o
+[23/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_propagateNaNExtF80M.c.o
+[24/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/RISCV/s_propagateNaNF16UI.c.o
+[25/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/bf16_isSignalingNaN.c.o
+[26/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/bf16_to_f32.c.o
+[27/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_le_quiet.c.o
+[28/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_eq.c.o
+[29/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_div.c.o
+[30/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_eq_signaling.c.o
+[31/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_le.c.o
+[32/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_add.c.o
+[33/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_lt.c.o
+[34/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_roundToInt.c.o
+[35/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_lt_quiet.c.o
+[36/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_rem.c.o
+[37/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_mul.c.o
+[38/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_sqrt.c.o
+[39/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_sub.c.o
+[40/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_f128M.c.o
+[41/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_f16.c.o
+[42/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_i32_r_minMag.c.o
+[43/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_f64.c.o
+[44/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_f32.c.o
+[45/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_ui32.c.o
+[46/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_i32.c.o
+[47/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_i64.c.o
+[48/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_i64_r_minMag.c.o
+[49/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_ui32_r_minMag.c.o
+[50/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_ui64.c.o
+[51/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80M_to_ui64_r_minMag.c.o
+[52/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_isSignalingNaN.c.o
+[53/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_eq_signaling.c.o
+[54/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_add.c.o
+[55/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_eq.c.o
+[56/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_le.c.o
+[57/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_lt.c.o
+[58/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_mul.c.o
+[59/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_le_quiet.c.o
+[60/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_lt_quiet.c.o
+[61/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_div.c.o
+[62/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_rem.c.o
+[63/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_roundToInt.c.o
+[64/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_f32.c.o
+[65/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_sub.c.o
+[66/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_f128.c.o
+[67/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_f16.c.o
+[68/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_f64.c.o
+[69/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_i64_r_minMag.c.o
+[70/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_i32_r_minMag.c.o
+[71/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_i32.c.o
+[72/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_i64.c.o
+[73/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_sqrt.c.o
+[74/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_ui32.c.o
+[75/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_ui32_r_minMag.c.o
+[76/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_div.c.o
+[77/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_add.c.o
+[78/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_ui64.c.o
+[79/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_eq.c.o
+[80/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_eq_signaling.c.o
+[81/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_le.c.o
+[82/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/extF80_to_ui64_r_minMag.c.o
+[83/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_lt.c.o
+[84/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_le_quiet.c.o
+[85/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_lt_quiet.c.o
+[86/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_mul.c.o
+[87/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_mulAdd.c.o
+[88/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_rem.c.o
+[89/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_roundToInt.c.o
+[90/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_sqrt.c.o
+[91/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_sub.c.o
+[92/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_f16.c.o
+[93/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_extF80M.c.o
+[94/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_f32.c.o
+[95/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_f64.c.o
+[96/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_i32.c.o
+[97/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_ui32.c.o
+[98/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_i32_r_minMag.c.o
+[99/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_i64.c.o
+[100/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_ui32_r_minMag.c.o
+[101/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_i64_r_minMag.c.o
+[102/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_ui64.c.o
+[103/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128M_to_ui64_r_minMag.c.o
+[104/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_add.c.o
+[105/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_isSignalingNaN.c.o
+[106/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_eq.c.o
+[107/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_le.c.o
+[108/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_eq_signaling.c.o
+[109/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_mulAdd.c.o
+[110/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_lt.c.o
+[111/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_le_quiet.c.o
+[112/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_lt_quiet.c.o
+[113/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_roundToInt.c.o
+[114/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_div.c.o
+[115/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_mul.c.o
+[116/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_sub.c.o
+[117/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_rem.c.o
+[118/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_f16.c.o
+[119/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_extF80.c.o
+[120/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_f64.c.o
+[121/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_f32.c.o
+[122/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_i64.c.o
+[123/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_i32.c.o
+[124/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_i32_r_minMag.c.o
+[125/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_ui32.c.o
+[126/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_ui32_r_minMag.c.o
+[127/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_sqrt.c.o
+[128/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_i64_r_minMag.c.o
+[129/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_ui64_r_minMag.c.o
+[130/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_add.c.o
+[131/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f128_to_ui64.c.o
+[132/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_isSignalingNaN.c.o
+[133/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_eq_signaling.c.o
+[134/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_eq.c.o
+[135/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_div.c.o
+[136/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_lt.c.o
+[137/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_le.c.o
+[138/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_le_quiet.c.o
+[139/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_lt_quiet.c.o
+[140/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_mulAdd.c.o
+[141/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_mul.c.o
+[142/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_sub.c.o
+[143/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_sqrt.c.o
+[144/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_extF80M.c.o
+[145/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_extF80.c.o
+[146/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_f128.c.o
+[147/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_roundToInt.c.o
+[148/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_f128M.c.o
+[149/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_rem.c.o
+[150/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_f64.c.o
+[151/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_f32.c.o
+[152/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_ui32.c.o
+[153/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_i32.c.o
+[154/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_i32_r_minMag.c.o
+[155/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_i64.c.o
+[156/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_i64_r_minMag.c.o
+[157/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_ui64.c.o
+[158/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_ui32_r_minMag.c.o
+[159/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f16_to_ui64_r_minMag.c.o
+[160/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_add.c.o
+[161/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_isSignalingNaN.c.o
+[162/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_eq.c.o
+[163/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_eq_signaling.c.o
+[164/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_le.c.o
+[165/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_div.c.o
+[166/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_le_quiet.c.o
+[167/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_lt.c.o
+[168/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_mul.c.o
+[169/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_mulAdd.c.o
+[170/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_lt_quiet.c.o
+[171/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_sub.c.o
+[172/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_rem.c.o
+[173/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_roundToInt.c.o
+[174/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_extF80M.c.o
+[175/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_sqrt.c.o
+[176/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_extF80.c.o
+[177/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_f128.c.o
+[178/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_bf16.c.o
+[179/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_f128M.c.o
+[180/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_f16.c.o
+[181/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_i32_r_minMag.c.o
+[182/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_f64.c.o
+[183/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_i32.c.o
+[184/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_ui32_r_minMag.c.o
+[185/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_i64_r_minMag.c.o
+[186/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_i64.c.o
+[187/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_ui32.c.o
+[188/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_ui64.c.o
+[189/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_add.c.o
+[190/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f32_to_ui64_r_minMag.c.o
+[191/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_eq.c.o
+[192/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_isSignalingNaN.c.o
+[193/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_eq_signaling.c.o
+[194/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_le.c.o
+[195/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_lt.c.o
+[196/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_div.c.o
+[197/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_le_quiet.c.o
+[198/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_mulAdd.c.o
+[199/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_lt_quiet.c.o
+[200/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_sub.c.o
+[201/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_mul.c.o
+[202/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_roundToInt.c.o
+[203/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_extF80M.c.o
+[204/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_sqrt.c.o
+[205/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_extF80.c.o
+[206/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_f128M.c.o
+[207/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_f128.c.o
+[208/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_rem.c.o
+[209/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_f32.c.o
+[210/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_f16.c.o
+[211/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_i32.c.o
+[212/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_i64.c.o
+[213/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_i32_r_minMag.c.o
+[214/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_ui32_r_minMag.c.o
+[215/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_ui32.c.o
+[216/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_i64_r_minMag.c.o
+[217/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_ui64.c.o
+[218/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i32_to_extF80.c.o
+[219/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/f64_to_ui64_r_minMag.c.o
+[220/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i32_to_f32.c.o
+[221/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i32_to_f128M.c.o
+[222/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i32_to_extF80M.c.o
+[223/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i32_to_f128.c.o
+[224/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i32_to_f16.c.o
+[225/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i64_to_extF80M.c.o
+[226/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i32_to_f64.c.o
+[227/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i64_to_extF80.c.o
+[228/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i64_to_f128M.c.o
+[229/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i64_to_f16.c.o
+[230/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i64_to_f128.c.o
+[231/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_add128.c.o
+[232/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i64_to_f64.c.o
+[233/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/i64_to_f32.c.o
+[234/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_add256M.c.o
+[235/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_addM.c.o
+[236/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_addCarryM.c.o
+[237/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_addComplCarryM.c.o
+[238/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_approxRecipSqrt_1Ks.c.o
+[239/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_approxRecip32_1.c.o
+[240/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_addMagsF128.c.o
+[241/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_approxRecipSqrt32_1.c.o
+[242/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_addMagsExtF80.c.o
+[243/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_addMagsF64.c.o
+[244/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_approxRecip_1Ks.c.o
+[245/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_countLeadingZeros16.c.o
+[246/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_addMagsF32.c.o
+[247/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_countLeadingZeros32.c.o
+[248/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_countLeadingZeros64.c.o
+[249/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_compare96M.c.o
+[250/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_compare128M.c.o
+[251/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_addMagsF16.c.o
+[252/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_countLeadingZeros8.c.o
+[253/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_eq128.c.o
+[254/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mul128To256M.c.o
+[255/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mul128By32.c.o
+[256/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_invalidExtF80M.c.o
+[257/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_lt128.c.o
+[258/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_isNaNF128M.c.o
+[259/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_le128.c.o
+[260/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mul64ByShifted32To128.c.o
+[261/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mul64To128.c.o
+[262/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mul128MTo256M.c.o
+[263/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mul64To128M.c.o
+[264/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_negXM.c.o
+[265/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normExtF80SigM.c.o
+[266/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normRoundPackToExtF80.c.o
+[267/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normRoundPackToF16.c.o
+[268/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normRoundPackToF128.c.o
+[269/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normRoundPackToF32.c.o
+[270/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mulAddF32.c.o
+[271/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normSubnormalBF16Sig.c.o
+[272/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mulAddF64.c.o
+[273/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mulAddF128.c.o
+[274/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_mulAddF16.c.o
+[275/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normRoundPackToF64.c.o
+[276/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normSubnormalExtF80Sig.c.o
+[277/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normSubnormalF128Sig.c.o
+[278/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normSubnormalF64Sig.c.o
+[279/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normSubnormalF32Sig.c.o
+[280/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_normSubnormalF16Sig.c.o
+[281/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_remStepMBy32.c.o
+[282/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundMToUI64.c.o
+[283/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundMToI64.c.o
+[284/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundPackToBF16.c.o
+[285/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundPackToF64.c.o
+[286/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundPackToF16.c.o
+[287/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundPackToF32.c.o
+[288/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundPackToF128.c.o
+[289/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundToI32.c.o
+[290/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundToUI32.c.o
+[291/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundToI64.c.o
+[292/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundToUI64.c.o
+[293/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shiftRightJam128.c.o
+[294/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shiftRightJam32.c.o
+[295/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shiftRightJam128Extra.c.o
+[296/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shiftRightJam64.c.o
+[297/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_roundPackToExtF80.c.o
+[298/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftLeft128.c.o
+[299/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shiftRightJam64Extra.c.o
+[300/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftRight128.c.o
+[301/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftLeft64To96M.c.o
+[302/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shiftRightJam256M.c.o
+[303/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftLeftM.c.o
+[304/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftRightJam64Extra.c.o
+[305/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftRightExtendM.c.o
+[306/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftRightJam64.c.o
+[307/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftRightJam128.c.o
+[308/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftRightJam128Extra.c.o
+[309/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_sub128.c.o
+[310/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftRightJamM.c.o
+[311/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_shortShiftRightM.c.o
+[312/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_sub256M.c.o
+[313/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_sub1XM.c.o
+[314/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_subM.c.o
+[315/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/softfloat_state.c.o
+[316/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_subMagsF128.c.o
+[317/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_subMagsExtF80.c.o
+[318/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui32_to_extF80.c.o
+[319/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui32_to_extF80M.c.o
+[320/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui32_to_f128.c.o
+[321/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui32_to_f128M.c.o
+[322/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_subMagsF32.c.o
+[323/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_subMagsF64.c.o
+[324/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui32_to_f64.c.o
+[325/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui32_to_f32.c.o
+[326/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui32_to_f16.c.o
+[327/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/s_subMagsF16.c.o
+[328/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui64_to_extF80.c.o
+[329/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui64_to_extF80M.c.o
+[330/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui64_to_f128.c.o
+[331/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui64_to_f128M.c.o
+[332/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui64_to_f64.c.o
+[333/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui64_to_f16.c.o
+[334/371] Building C object dependencies/softfloat/CMakeFiles/softfloat.dir/berkeley-softfloat-3/source/ui64_to_f32.c.o
+[335/371] Building C object sail_runtime/CMakeFiles/sail_runtime.dir/home/khwl/.opam/sail020/share/sail/lib/sail_failure.c.o
+[336/371] Linking C static library dependencies/softfloat/libsoftfloat.a
+[337/371] Building C object sail_runtime/CMakeFiles/sail_runtime.dir/home/khwl/.opam/sail020/share/sail/lib/sail_config.c.o
+[338/371] Building C object sail_runtime/CMakeFiles/sail_runtime.dir/home/khwl/.opam/sail020/share/sail/lib/rts.c.o
+[339/371] Building C object sail_runtime/CMakeFiles/sail_runtime.dir/home/khwl/.opam/sail020/share/sail/lib/elf.c.o
+[340/371] Building C object sail_runtime/CMakeFiles/sail_runtime.dir/home/khwl/.opam/sail020/share/sail/lib/sail.c.o
+[341/371] Building C object sail_runtime/CMakeFiles/sail_runtime.dir/home/khwl/.opam/sail020/share/sail/lib/cJSON.c.o
+[342/371] Linking C static library sail_runtime/libsail_runtime.a
+[343/371] Building C++ code from Sail model
+FAILED: sail_riscv_model.cpp sail_riscv_model.h sail_riscv_config_schema.json /home/khwl/sail-riscv/build_sail020/sail_riscv_model.cpp /home/khwl/sail-riscv/build_sail020/sail_riscv_model.h /home/khwl/sail-riscv/build_sail020/sail_riscv_config_schema.json 
+cd /home/khwl/sail-riscv/model && /home/khwl/.opam/sail020/bin/sail --strict-var --strict-bitvector --strict-exponentials --require-version 0.20.2 --memo-z3-path /home/khwl/sail-riscv/build_sail020/model/sail_smt_cache -o /home/khwl/sail-riscv/build_sail020/sail_riscv_model --output-schema /home/khwl/sail-riscv/build_sail020/sail_riscv_config_schema.json -O --Oconstant-fold --memo-z3 --cpp --cpp-namespace hart --cpp-derive-from "protected PlatformInterface" --c-no-main --c-header-include riscv_platform_if.h --c-include riscv_softfloat.h --c-preserve init_model --c-preserve init_boot_requirements --c-preserve try_step --c-preserve tick_clock --c-preserve enable_htif --c-preserve set_pc_reset_address --c-preserve generate_dts --c-preserve config_is_valid --c-preserve dtb_within_configured_pma_memory --c-preserve generate_canonical_isa_string --c-preserve string_of_exception --c-preserve rvfi_set_instr_packet --c-preserve rvfi_get_cmd --c-preserve rvfi_get_insn --c-preserve rvfi_get_v2_trace_size --c-preserve rvfi_get_v2_support_packet --c-preserve rvfi_get_exec_packet_v1 --c-preserve rvfi_get_exec_packet_v2 --c-preserve rvfi_get_mem_data --c-preserve rvfi_get_int_data --c-preserve rvfi_zero_exec_packet --c-preserve rvfi_halt_exec_packet --c-preserve print_instr_packet --c-preserve print_rvfi_exec --c-preserve rvfi_write --c-preserve rvfi_read --c-preserve rvfi_mem_exception --c-preserve rvfi_wX --c-preserve rvfi_trap --c-preserve ptw_error_to_str --all-modules riscv.sail_project
+Fatal error: exception Stack overflow
+ninja: build stopped: subcommand failed.
